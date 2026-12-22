@@ -1,0 +1,18 @@
+{
+  "format": "fluentia-world.deck",
+  "formatVersion": 1,
+  "senses": [
+    { "id": "interest-finance", "word": "interest", "en": "interest", "pt": "juros", "sense": { "en": "money paid for borrowing money or earned on savings", "pt": "rendimento do capital ou preço pago por um empréstimo" }, "explanation": "Neste sentido, 'interest' refere-se ao rendimento do capital ou ao preço pago por um empréstimo.", "acceptedEn": [], "acceptedPt": ["juro"] },
+    { "id": "interest-curiosity", "word": "interest", "en": "interest", "pt": "interesse", "sense": { "en": "a feeling of wanting to know or learn more", "pt": "sentimento de querer saber ou aprender mais" }, "explanation": "Neste sentido, 'interest' é o sentimento de querer saber ou aprender mais sobre algo.", "acceptedEn": [], "acceptedPt": [] },
+    { "id": "bank-institution", "word": "bank", "en": "bank", "pt": "banco", "sense": { "en": "a financial institution that holds money", "pt": "instituição financeira que guarda dinheiro" }, "explanation": "Neste sentido, 'bank' é a instituição financeira.", "acceptedEn": [], "acceptedPt": ["banco comercial"] },
+    { "id": "bank-river", "word": "bank", "en": "bank", "pt": "margem", "sense": { "en": "the land alongside a river or lake", "pt": "terra ao lado de um rio ou lago" }, "explanation": "Neste sentido, 'bank' é a margem de um rio ou lago.", "acceptedEn": [], "acceptedPt": ["berma"] },
+    { "id": "spring-season", "word": "spring", "en": "spring", "pt": "primavera", "sense": { "en": "the season after winter", "pt": "estação após o inverno" }, "explanation": "Neste sentido, 'spring' é a estação do ano.", "acceptedEn": [], "acceptedPt": [] },
+    { "id": "spring-water", "word": "spring", "en": "spring", "pt": "nascente", "sense": { "en": "a place where water comes out of the ground", "pt": "lugar onde a água sai do solo" }, "explanation": "Neste sentido, 'spring' é uma nascente de água.", "acceptedEn": [], "acceptedPt": ["fonte"] },
+    { "id": "match-game", "word": "match", "en": "match", "pt": "partida", "sense": { "en": "a sports game or contest", "pt": "jogo ou competição desportiva" }, "explanation": "Neste sentido, 'match' é uma partida desportiva.", "acceptedEn": [], "acceptedPt": ["jogo"] },
+    { "id": "match-fire", "word": "match", "en": "match", "pt": "fósforo", "sense": { "en": "a small stick used to start a fire", "pt": "pequeno pau usado para acender fogo" }, "explanation": "Neste sentido, 'match' é um fósforo.", "acceptedEn": [], "acceptedPt": ["palito de fósforo"] },
+    { "id": "light-illumination", "word": "light", "en": "light", "pt": "luz", "sense": { "en": "natural or artificial illumination", "pt": "iluminação natural ou artificial" }, "explanation": "Neste sentido, 'light' é a luz.", "acceptedEn": [], "acceptedPt": [] },
+    { "id": "light-weight", "word": "light", "en": "light", "pt": "leve", "sense": { "en": "not heavy", "pt": "que não tem muito peso" }, "explanation": "Neste sentido, 'light' significa leve (não pesado).", "acceptedEn": [], "acceptedPt": [] },
+    { "id": "bark-tree", "word": "bark", "en": "bark", "pt": "casca", "sense": { "en": "the outer covering of a tree trunk", "pt": "cobertura exterior do tronco de uma árvore" }, "explanation": "Neste sentido, 'bark' é a casca de uma árvore.", "acceptedEn": [], "acceptedPt": [] },
+    { "id": "bark-dog", "word": "bark", "en": "bark", "pt": "ladrar", "sense": { "en": "the sound a dog makes", "pt": "som que um cão faz" }, "explanation": "Neste sentido, 'bark' é o som que um cão faz (ladrar).", "acceptedEn": [], "acceptedPt": ["latir"] }
+  ]
+}
