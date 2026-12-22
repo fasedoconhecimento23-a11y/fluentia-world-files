@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluentia Bancada</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">FLUENTIA WORLD · bancada de teste</p>
+      <h1 id="app-title">A carregar…</h1>
+      <p id="app-meta" class="meta"></p>
+    </header>
+
+    <section id="banner" class="banner" role="status" aria-live="polite">A ler o estado guardado…</section>
+
+    <section id="state-card" class="card">
+      <h2>Estado guardado</h2>
+      <dl id="summary" class="summary"></dl>
+    </section>
+
+    <section class="card">
+      <h2>Progresso por nível</h2>
+      <div id="levels" class="levels"></div>
+    </section>
+
+    <section class="card">
+      <h2>Favoritos</h2>
+      <p id="favorites" class="text"></p>
+    </section>
+
+    <section class="card">
+      <h2>Sessão suspensa</h2>
+      <dl id="session" class="summary"></dl>
+    </section>
+
+    <section class="card">
+      <h2>Preferências de voz</h2>
+      <dl id="voice" class="summary"></dl>
+    </section>
+
+    <section class="card" id="migration-card" hidden>
+      <h2>Migração</h2>
+      <dl id="migration" class="summary"></dl>
+    </section>
+
+    <div class="actions">
+      <button id="reload" type="button">Recarregar</button>
+      <button id="seed" type="button" hidden>Criar dados de prova (v1)</button>
+    </div>
+    <p class="footnote">Dados fictícios. O ponto de teste só existe nesta build de teste (debug).</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

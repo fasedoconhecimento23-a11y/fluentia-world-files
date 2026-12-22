@@ -1,0 +1,29 @@
+{
+  "format": "fluentia-world.audio-catalog",
+  "formatVersion": 1,
+  "catalogId": "demo-audio-3",
+  "description": "Três sons sintéticos de teste (fictícios), incluídos localmente para a demonstração de audição offline. Não são gravações de voz. Substituir por gravações autorizadas em audio/sounds/ e atualizar este catálogo.",
+  "recordings": [
+    {
+      "id": "demo-tone-high",
+      "file": "sounds/tone-high.wav",
+      "mime": "audio/wav",
+      "title": "Sinal curto agudo",
+      "durationMs": 700
+    },
+    {
+      "id": "demo-tone-two-low",
+      "file": "sounds/tone-two-low.wav",
+      "mime": "audio/wav",
+      "title": "Dois sinais graves",
+      "durationMs": 720
+    },
+    {
+      "id": "demo-tone-three-rising",
+      "file": "sounds/tone-three-rising.wav",
+      "mime": "audio/wav",
+      "title": "Três sinais crescentes",
+      "durationMs": 960
+    }
+  ]
+}

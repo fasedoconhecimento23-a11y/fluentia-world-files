@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bancada de atualização — demo web</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">FLUENTIA WORLD · bancada de atualização</p>
+      <h1>Demo web sem Android</h1>
+      <p class="meta">Usa a mesma lógica <code>bench-core/</code> da app Android, com um armazenamento simulado no browser. Não substitui a instalação por cima num Android real.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Versão da app</h2>
+      <div class="choices">
+        <label><input type="radio" name="version" value="1" checked> Versão A (lê v1, não migra)</label>
+        <label><input type="radio" name="version" value="2"> Versão B (migra v1 → v2)</label>
+      </div>
+      <div class="actions">
+        <button id="seed" type="button">Semear dados v1</button>
+        <button id="unknown" type="button" class="secondary">Formato desconhecido (v99)</button>
+        <button id="open" type="button">Abrir app</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Falha simulada ao guardar</h2>
+      <div class="choices">
+        <label><input type="radio" name="fault" value="none" checked> Sem falha</label>
+        <label><input type="radio" name="fault" value="before-write"> Antes de guardar</label>
+        <label><input type="radio" name="fault" value="after-write"> Depois de guardar</label>
+      </div>
+      <p class="meta">A falha aplica-se à próxima abertura da versão B que tentar migrar.</p>
+    </section>
+
+    <section id="banner" class="banner" role="status" aria-live="polite">Ready.</section>
+
+    <section class="card">
+      <h2>Estado atual</h2>
+      <dl id="summary" class="summary"></dl>
+      <div id="levels" class="levels"></div>
+      <p id="favorites" class="text"></p>
+      <dl id="session" class="summary"></dl>
+      <dl id="voice" class="summary"></dl>
+    </section>
+
+    <section class="card">
+      <h2>Log da demo</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+    <p class="footnote">Dados fictícios. O ponto de teste real só existe nas APKs de teste; esta página é só uma demonstração da lógica.</p>
+  </main>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

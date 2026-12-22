@@ -1,0 +1,39 @@
+:root {
+  --bg: #f4f7f2;
+  --ink: #13251b;
+  --muted: #4d6255;
+  --card: #fff;
+  --line: #d7e2d9;
+  --brand: #0f5132;
+  --ok: #0f5132;
+  --ok-soft: #e3f1e8;
+  --warn: #8a4b00;
+  --warn-soft: #fff3d6;
+  --bad: #8c1d18;
+  --bad-soft: #fde8e6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.45; }
+.shell { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+.eyebrow { margin: 0 0 4px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+h1 { margin: 0 0 6px; font-size: 1.45rem; }
+h2 { margin: 0 0 10px; font-size: 1rem; color: var(--brand); }
+.meta { margin: 0 0 10px; color: var(--muted); font-size: .85rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 0 0 12px; }
+.choices { display: grid; gap: 6px; margin-bottom: 10px; font-size: .9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button { border: 1px solid var(--brand); background: var(--brand); color: #fff; border-radius: 10px; min-height: 42px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+button.secondary { background: #fff; color: var(--brand); }
+button:focus-visible { outline: 3px solid #8fc7a6; outline-offset: 2px; }
+.banner { border-radius: 12px; padding: 12px 14px; margin: 8px 0 12px; background: var(--ok-soft); color: var(--ok); font-weight: 600; border: 1px solid #bfdcc9; }
+.banner.warn { background: var(--warn-soft); color: var(--warn); border-color: #f0d391; }
+.banner.bad { background: var(--bad-soft); color: var(--bad); border-color: #f0b8b4; }
+.summary { display: grid; grid-template-columns: minmax(110px, auto) 1fr; gap: 3px 12px; margin: 0 0 10px; font-size: .88rem; }
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.levels { display: grid; gap: 6px; margin-bottom: 10px; }
+.level { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: .86rem; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.text { margin: 0 0 10px; font-size: .88rem; }
+.log { margin: 0; padding-left: 20px; font-size: .84rem; }
+.log li { margin-bottom: 3px; }
+.footnote { color: var(--muted); font-size: .76rem; margin-top: 14px; }

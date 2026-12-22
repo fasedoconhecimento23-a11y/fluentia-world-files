@@ -1,223 +1,330 @@
-import { buildDeck } from '../src/engine.js';
-import { createEmptyState, serializeState, validateStoredState, startSession, setPreferredDirection, setDraft, submitResponse, continueSession, endSession, sessionStats } from '../src/state.js';
-import { createStorage } from '../src/storage.js';
-import { exportState, createExportFile, parseImport, importAttempts } from '../src/portability.js';
+/**
+ * FLUENTIA WORLD — Controlador da interface (sem DOM).
+ * Liga o motor e o estado ao armazenamento e à portabilidade.
+ * É este o ponto de ligação que a app deve usar.
+ */
 
-export const WARNING_READ = 'Não foi possível ler os dados guardados. A revisão começa vazia.';
-export const WARNING_CORRUPT = 'Os dados guardados estão inválidos ou são de uma versão não suportada. A revisão começa vazia.';
-export const WARNING_SAVE = 'Não foi possível guardar neste dispositivo. A revisão continua em memória.';
+import {
+  ALL_DIRECTIONS,
+  DIRECTION_LABELS,
+  MAX_STEP,
+  countDue,
+  dueQueue,
+  getAnswer,
+  getQuestion,
+  isMastered,
+  parseCanonicalIso,
+  toMs,
+} from '../src/engine.js';
+import {
+  continueSession,
+  createEmptyState,
+  endSession,
+  serializeState,
+  sessionStats,
+  setDraft,
+  setPreferredDirection,
+  startSession,
+  submitResponse,
+  validateStoredState,
+} from '../src/state.js';
+import { createExportFile, importAttempts } from '../src/portability.js';
 
-export function createController({ deck, storage, now = () => Date.now(), newId = () => crypto.randomUUID() } = {}) {
-  const resolvedDeck = deck ?? buildDeck([]);
-  const resolvedStorage = storage ?? createStorage(null);
-  let state = createEmptyState();
+export const WARNING_READ =
+  'Não foi possível ler os dados guardados neste dispositivo. Podes continuar, mas o progresso não será guardado.';
+export const WARNING_CORRUPT =
+  'Os dados guardados neste dispositivo não puderam ser lidos. A revisão começa do zero e o progresso não será guardado até o armazenamento funcionar.';
+export const WARNING_SAVE =
+  'Não foi possível guardar neste dispositivo. Podes continuar a revisar, mas o progresso desta sessão pode perder-se ao fechar ou atualizar a página.';
+
+export const DEFAULT_DIRECTION = ALL_DIRECTIONS;
+
+export function defaultIdGenerator() {
+  const c = globalThis.crypto;
+  if (c && typeof c.randomUUID === 'function') return c.randomUUID();
+  return `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function formatUtc(iso) {
+  const ms = parseCanonicalIso(iso);
+  if (ms === null) return String(iso);
+  return new Date(ms).toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC');
+}
+
+function dueLabel(attempt, nowMs) {
+  const dueMs = parseCanonicalIso(attempt.dueAtAfter);
+  if (dueMs === null) return '';
+  const diffMin = Math.round((dueMs - nowMs) / 60_000);
+  if (!attempt.correct) {
+    return 'Este cartão volta a ficar elegível dentro de 10 minutos, mas não reaparece nesta sessão.';
+  }
+  const days = Math.max(1, Math.round((dueMs - nowMs) / 86_400_000));
+  const unit = days === 1 ? 'dia' : 'dias';
+  return `Próxima revisão dentro de ${days} ${unit} (${formatUtc(attempt.dueAtAfter)}).`;
+}
+
+/**
+ * Cria o controlador.
+ * @param {object} options
+ * @param {object} options.deck       Baralho criado com buildDeck().
+ * @param {object} [options.storage]  Adaptador de createStorage(). Por omissão, deteta localStorage.
+ * @param {() => number|Date|string} [options.now] Relógio injetável.
+ * @param {() => string} [options.newId] Gerador de ids injetável.
+ */
+export function createController({ deck, storage, now = () => Date.now(), newId = defaultIdGenerator }) {
+  if (!deck || !Array.isArray(deck.cards) || !(deck.byKey instanceof Map)) {
+    throw new TypeError('createController precisa de um deck criado com buildDeck().');
+  }
+  const store = storage ?? null;
+  const clock = () => toMs(now());
+
+  let state;
   let warning = null;
-  let flash = null;
 
-  // Load from storage
-  const loaded = resolvedStorage.load();
-  if (!loaded.ok) {
-    if (loaded.found) {
-      const validated = validateStoredState(JSON.parse(loaded.raw));
-      if (validated.ok) {
-        state = validated.state;
-      } else {
-        warning = WARNING_CORRUPT;
-      }
-    } else {
+  function loadInitial() {
+    if (!store) {
       warning = WARNING_READ;
+      return createEmptyState();
     }
-  } else if (loaded.found) {
+    let loaded;
     try {
-      const validated = validateStoredState(JSON.parse(loaded.raw));
-      if (validated.ok) state = validated.state;
-      else warning = WARNING_CORRUPT;
+      loaded = store.load();
+    } catch (error) {
+      warning = WARNING_READ;
+      return createEmptyState();
+    }
+    if (!loaded || !loaded.ok) {
+      warning = WARNING_READ;
+      return createEmptyState();
+    }
+    if (!loaded.found) return createEmptyState();
+    let parsed;
+    try {
+      parsed = JSON.parse(loaded.raw);
     } catch {
       warning = WARNING_CORRUPT;
+      return createEmptyState();
     }
+    const check = validateStoredState(parsed);
+    if (!check.ok) {
+      warning = WARNING_CORRUPT;
+      return createEmptyState();
+    }
+    return check.state;
   }
 
+  state = loadInitial();
+
   function persist() {
-    const result = resolvedStorage.save(serializeState(state));
-    if (!result.ok) {
+    if (!store) {
       warning = WARNING_SAVE;
       return false;
     }
-    warning = null;
-    return true;
+    let result;
+    try {
+      result = store.save(serializeState(state));
+    } catch (error) {
+      result = { ok: false, error: String(error) };
+    }
+    if (result && result.ok) {
+      warning = null;
+      return true;
+    }
+    warning = WARNING_SAVE;
+    return false;
+  }
+
+  function questionFor(session) {
+    const card = deck.byKey.get(session.current.key);
+    if (!card) return null;
+    return { card, question: getQuestion(card) };
   }
 
   function getView() {
+    const nowMs = clock();
+    const direction = state.preferences.direction;
     const dueCounts = {
-      all: 0, 'en-pt': 0, 'pt-en': 0,
+      all: countDue(deck.cards, state.progress, nowMs, { direction: ALL_DIRECTIONS }),
+      'en-pt': countDue(deck.cards, state.progress, nowMs, { direction: 'en-pt' }),
+      'pt-en': countDue(deck.cards, state.progress, nowMs, { direction: 'pt-en' }),
     };
-    for (const d of ['all', 'en-pt', 'pt-en']) {
-      dueCounts[d] = 0;
-    }
-    // Count due cards
-    const nowMs = now();
-    // Simple count
-    let totalDue = 0;
-    for (const card of resolvedDeck.cards) {
-      const entry = state.progress[card.key];
-      const isDueCard = entry == null || entry.dueAt == null || new Date(entry.dueAt).getTime() <= nowMs;
-      if (isDueCard) {
-        totalDue++;
-        if (card.direction === 'en-pt') dueCounts['en-pt']++;
-        else dueCounts['pt-en']++;
-      }
-    }
-    dueCounts.all = totalDue;
-
-    const mastered = resolvedDeck.cards.filter((c) => {
-      const e = state.progress[c.key];
-      return e != null && e.step >= 5;
-    }).length;
-
-    const session = state.session ? {
-      id: state.session.id,
-      direction: state.session.direction,
-      directionLabel: state.session.direction === 'all' ? 'Mista' : (state.session.direction === 'en-pt' ? 'EN → PT' : 'PT → EN'),
-      startedAt: state.session.startedAt,
-      answered: sessionStats(state).answered,
-      correct: sessionStats(state).correct,
-      wrong: sessionStats(state).wrong,
-      seenKeys: state.session.seenKeys,
-      remaining: 0,
-      remainingToAnswer: 0,
-    } : null;
-
-    let question = null;
-    if (state.session?.current) {
-      const card = resolvedDeck.byKey.get(state.session.current.key);
-      if (card) {
-        question = {
-          key: card.key,
-          senseId: card.senseId,
-          direction: card.direction,
-          directionLabel: card.direction === 'en-pt' ? 'EN → PT' : 'PT → EN',
-          word: card.sense.word,
-          term: card.direction === 'en-pt' ? card.sense.en : card.sense.pt,
-          termLang: card.direction === 'en-pt' ? 'en' : 'pt',
-          hint: card.direction === 'en-pt' ? card.sense.sense.pt : card.sense.sense.en,
-          hintLang: card.direction === 'en-pt' ? 'pt' : 'en',
-          instruction: card.direction === 'en-pt' ? 'Qual é a tradução em português?' : 'Qual é a palavra em inglês?',
-        };
-      }
-    }
-
-    let feedback = null;
-    if (state.session?.current) {
-      const attempt = state.attempts.find((a) => a.id === state.session.current.attemptId);
-      if (attempt) {
-        const card = resolvedDeck.byKey.get(state.session.current.key);
-        if (card) {
-          feedback = {
-            attemptId: attempt.id,
-            correct: attempt.correct,
-            response: attempt.response,
-            expected: card.direction === 'en-pt' ? card.sense.pt : card.sense.en,
-            answerLang: card.direction === 'en-pt' ? 'pt' : 'en',
-            explanation: card.sense.explanation,
-            term: question?.term,
-            termLang: question?.termLang,
-            direction: card.direction,
-            directionLabel: card.direction === 'en-pt' ? 'EN → PT' : 'PT → EN',
-            master: attempt.stepAfter >= 5,
-            stepAfter: attempt.stepAfter,
-            dueAt: attempt.dueAtAfter,
-            dueLabel: attempt.stepAfter >= 5 ? 'dominado' : 'próxima revisão',
-          };
-        }
-      }
-    }
-
-    const screen = !state.session ? 'home' :
-      (state.session.current === null ? 'summary' :
-        (feedback ? 'feedback' : 'question'));
-
-    return {
-      screen,
-      direction: state.preferences.direction,
+    const mastered = deck.cards.filter((card) => isMastered(state.progress[card.key])).length;
+    const base = {
+      direction,
       dueCounts,
-      dueCount: totalDue,
-      totalCards: resolvedDeck.cards.length,
+      dueCount: dueCounts[direction] ?? 0,
+      totalCards: deck.cards.length,
       mastered,
-      maxStep: 5,
+      maxStep: MAX_STEP,
       warning,
-      flash,
-      session,
-      question,
-      feedback,
-      draft: state.session?.draft ?? '',
+      flash: null,
+    };
+    const session = state.session;
+    if (!session) {
+      return { ...base, screen: 'home', session: null, question: null, feedback: null, draft: '' };
+    }
+    const stats = sessionStats(state);
+    const seen = new Set(session.seenKeys);
+    if (session.current) seen.add(session.current.key);
+    const remainingAfterCurrent = countDue(deck.cards, state.progress, nowMs, {
+      direction: session.direction,
+      seenKeys: [...seen],
+    });
+    const sessionInfo = {
+      id: session.id,
+      direction: session.direction,
+      directionLabel: session.direction === ALL_DIRECTIONS ? 'Mista' : DIRECTION_LABELS[session.direction],
+      startedAt: session.startedAt,
+      answered: stats.answered,
+      correct: stats.correct,
+      wrong: stats.wrong,
+      seenKeys: [...session.seenKeys],
+    };
+    if (!session.current) {
+      return {
+        ...base,
+        screen: 'summary',
+        session: { ...sessionInfo, remaining: 0, remainingToAnswer: 0 },
+        question: null,
+        feedback: null,
+        draft: '',
+      };
+    }
+    const found = questionFor(session);
+    const attempt = state.attempts.find((a) => a.id === session.current.attemptId) ?? null;
+    const answeredCountForCurrent = attempt ? 1 : 0;
+    const remainingToAnswer = remainingAfterCurrent + (answeredCountForCurrent ? 0 : 1);
+    const sessionView = { ...sessionInfo, remaining: remainingAfterCurrent, remainingToAnswer };
+    if (!found) {
+      return { ...base, screen: 'missing-card', session: sessionView, question: null, feedback: null, draft: '' };
+    }
+    if (attempt) {
+      const answer = getAnswer(found.card);
+      return {
+        ...base,
+        screen: 'feedback',
+        session: sessionView,
+        question: found.question,
+        feedback: {
+          attemptId: attempt.id,
+          correct: attempt.correct,
+          response: attempt.response,
+          expected: answer.answer,
+          answerLang: answer.answerLang,
+          explanation: answer.explanation,
+          term: found.question.term,
+          termLang: found.question.termLang,
+          direction: found.question.direction,
+          directionLabel: found.question.directionLabel,
+          master: attempt.correct && attempt.stepAfter >= MAX_STEP,
+          stepAfter: attempt.stepAfter,
+          dueAt: attempt.dueAtAfter,
+          dueLabel: dueLabel(attempt, nowMs),
+        },
+        draft: '',
+      };
+    }
+    return {
+      ...base,
+      screen: 'question',
+      session: sessionView,
+      question: found.question,
+      feedback: null,
+      draft: session.draft,
     };
   }
 
   function start() {
-    const result = startSession(state, { deck: resolvedDeck, direction: state.preferences.direction, now: now(), createId: newId });
-    if (result.ok) {
-      state = result.state;
-      persist();
+    const result = startSession(state, {
+      deck,
+      direction: state.preferences.direction,
+      now: clock(),
+      createId: () => newId(),
+    });
+    if (!result.started) {
+      return { ok: false, started: false, reason: result.reason, saved: true };
     }
-    return { ok: result.ok, started: result.started, reason: result.reason, saved: true };
+    state = result.state;
+    const saved = persist();
+    return { ok: true, started: true, saved };
   }
 
   function setDirection(direction) {
-    if (state.session) return { ok: false, reason: 'SESSION_ACTIVE' };
-    state = setPreferredDirection(state, direction);
-    persist();
-    return { ok: true };
+    if (state.session) return { ok: false, reason: 'SESSION_ACTIVE', saved: true };
+    let next;
+    try {
+      next = setPreferredDirection(state, direction);
+    } catch (error) {
+      return { ok: false, reason: 'BAD_DIRECTION', message: error.message, saved: true };
+    }
+    state = next;
+    const saved = persist();
+    return { ok: true, saved };
   }
 
   function typeDraft(text) {
     const result = setDraft(state, text);
+    if (!result.changed) {
+      return { ok: true, changed: false, saved: warning === null };
+    }
     state = result.state;
-    if (result.changed) persist();
-    return { ok: true, changed: result.changed, saved: result.changed };
+    const saved = persist();
+    return { ok: true, changed: true, saved };
   }
 
   function submitAnswer(response) {
-    const result = submitResponse(state, resolvedDeck, { response, now: now() });
-    if (result.ok) {
-      state = result.state;
-      persist();
+    const text = typeof response === 'string' ? response : state.session?.draft ?? '';
+    const result = submitResponse(state, deck, { response: text, now: clock() });
+    if (!result.ok) {
+      return { ...result, saved: warning === null };
     }
-    return { ok: result.ok, applied: result.applied, duplicate: result.duplicate, attempt: result.attempt, correct: result.correct, saved: true };
+    state = result.state;
+    const saved = result.applied ? persist() : warning === null;
+    return { ...result, saved };
   }
 
   function next() {
-    const result = continueSession(state, resolvedDeck, { now: now(), createId: newId });
-    if (result.ok) {
-      state = result.state;
-      persist();
+    const result = continueSession(state, deck, {
+      now: clock(),
+      createId: () => newId(),
+    });
+    if (!result.advanced) {
+      return { ...result, saved: warning === null };
     }
-    return { ok: result.ok, advanced: result.advanced, finished: result.finished, saved: true, reason: result.reason };
+    state = result.state;
+    const saved = persist();
+    return { ...result, saved };
   }
 
   function finish() {
     const result = endSession(state);
     state = result.state;
-    persist();
-    return { ok: true };
+    const saved = result.ended ? persist() : warning === null;
+    return { ...result, saved };
   }
 
   function exportData() {
-    return createExportFile(state, { now: now() });
+    return createExportFile(state, { now: clock() });
   }
 
   function importData(text) {
     const result = importAttempts(state, text);
-    if (result.ok) {
-      state = result.state;
-      persist();
+    if (!result.ok) {
+      return result;
     }
-    return { ok: result.ok, errors: result.errors, state: result.state, added: result.added, duplicates: result.duplicates, total: result.total, saved: result.ok };
+    state = result.state;
+    const saved = persist();
+    return { ...result, saved };
   }
 
   return {
-    get state() { return state; },
-    get warning() { return warning; },
-    get deck() { return resolvedDeck; },
+    get state() {
+      return state;
+    },
+    get warning() {
+      return warning;
+    },
+    deck,
     getView,
     start,
     setDirection,

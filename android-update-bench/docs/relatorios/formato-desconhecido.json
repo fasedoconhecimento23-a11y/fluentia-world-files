@@ -1,0 +1,131 @@
+{
+  "bench": "fluentia-update-bench",
+  "versao": "1.0.0",
+  "geradoEm": "2026-12-22T04:34:00.461Z",
+  "cenario": "unknown-format",
+  "ambiente": "simulador-local",
+  "dispositivo": {
+    "serial": "simulator-local",
+    "type": "simulador-local",
+    "qemu": "0",
+    "characteristics": "bench-simulator",
+    "hardware": "bench",
+    "model": "Simulador local",
+    "android": "14",
+    "simulated": true
+  },
+  "pacote": "com.fluentia.world.bench",
+  "apks": {
+    "a": {
+      "caminho": ".tmp-examples/app-a.apk",
+      "package": "com.fluentia.world.bench",
+      "versionCode": 1,
+      "versionName": "1.0-bench-A",
+      "debuggable": true,
+      "certSha256": "5137d242817f30ece67ef1f659277322f3217c2f54a7220ee9b22c1cea9dd9b3"
+    },
+    "b": {
+      "caminho": ".tmp-examples/app-b.apk",
+      "package": "com.fluentia.world.bench",
+      "versionCode": 2,
+      "versionName": "2.0-bench-B",
+      "debuggable": true,
+      "certSha256": "5137d242817f30ece67ef1f659277322f3217c2f54a7220ee9b22c1cea9dd9b3"
+    }
+  },
+  "instalacaoPorCima": "NAO_EXECUTADA",
+  "simulado": true,
+  "passos": [
+    {
+      "passo": "Procurar adb",
+      "ok": true,
+      "detalhe": "tests/helpers/fake-adb.js"
+    },
+    {
+      "passo": "Classificar dispositivo",
+      "ok": true,
+      "detalhe": "simulador-local (simulator-local, Simulador local)"
+    },
+    {
+      "passo": "Ler APKs",
+      "ok": true,
+      "detalhe": "A=com.fluentia.world.bench v1; B=com.fluentia.world.bench v2"
+    },
+    {
+      "passo": "Confirmar builds de teste",
+      "ok": true,
+      "detalhe": "android:debuggable=true nas duas APKs"
+    },
+    {
+      "passo": "Instalar versao A",
+      "ok": true,
+      "detalhe": "adb install -r app-a.apk"
+    },
+    {
+      "passo": "Semear dados de prova",
+      "ok": true,
+      "detalhe": "fixture unknown-format-v99; schemaVersion=99; hash=05aaa5f8b176..."
+    },
+    {
+      "passo": "Ler estado antes",
+      "ok": true,
+      "detalhe": "schemaVersion=99"
+    },
+    {
+      "passo": "Instalar versao B por cima",
+      "ok": true,
+      "detalhe": "adb install -r app-b.apk (sem desinstalar)"
+    },
+    {
+      "passo": "Confirmar versao B instalada",
+      "ok": true,
+      "detalhe": "versionCode=2"
+    },
+    {
+      "passo": "Abrir versao B",
+      "ok": true,
+      "detalhe": "com.fluentia.world.bench/com.fluentia.bench.MainActivity"
+    },
+    {
+      "passo": "Formato desconhecido",
+      "ok": true,
+      "detalhe": "schemaVersion=99 e ficheiro intacto"
+    }
+  ],
+  "resultado": "passou",
+  "motivo": "Formato desconhecido bloqueado sem alterar o ficheiro.",
+  "motivoRejeicao": null,
+  "dadosPreservados": true,
+  "migracao": {
+    "aplicada": false,
+    "vezes": 0,
+    "bloqueada": true,
+    "falhaRecuperavel": null
+  },
+  "comparacao": null,
+  "idempotencia": null,
+  "avisos": [
+    "Ensaio local com adb simulado: nao houve instalacao Android real. A instalacao por cima fica marcada como NAO EXECUTADA."
+  ],
+  "erros": [],
+  "antes": {
+    "versionCode": 1,
+    "versionName": "1.0-bench-A",
+    "fileExists": true,
+    "schemaVersion": 99,
+    "migrationCount": null,
+    "rawHash": "05aaa5f8b176c20d1d929347340707e61359476907780bfb4be746022afc4b1c",
+    "status": "unsupported",
+    "biz": null
+  },
+  "depois": {
+    "versionCode": 2,
+    "versionName": "2.0-bench-B",
+    "fileExists": true,
+    "schemaVersion": 99,
+    "migrationCount": null,
+    "rawHash": "05aaa5f8b176c20d1d929347340707e61359476907780bfb4be746022afc4b1c",
+    "status": "unsupported",
+    "biz": null
+  }
+}

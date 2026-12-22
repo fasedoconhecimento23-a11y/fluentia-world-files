@@ -1,0 +1,43 @@
+{
+  "bench": "fluentia-update-bench",
+  "versao": "1.0.0",
+  "geradoEm": "2026-12-22T04:34:05.758Z",
+  "cenario": "success",
+  "ambiente": "nenhum",
+  "dispositivo": null,
+  "pacote": null,
+  "apks": {
+    "a": null,
+    "b": null
+  },
+  "instalacaoPorCima": "NAO_EXECUTADA",
+  "simulado": false,
+  "passos": [
+    {
+      "passo": "Procurar adb",
+      "ok": true,
+      "detalhe": "tests/helpers/fake-adb.js"
+    },
+    {
+      "passo": "Procurar dispositivo",
+      "ok": false,
+      "detalhe": "nenhum dispositivo disponivel"
+    }
+  ],
+  "resultado": "nao-executada",
+  "motivo": "Nenhum dispositivo Android ligado. A instalacao por cima fica NAO EXECUTADA.",
+  "motivoRejeicao": null,
+  "dadosPreservados": null,
+  "migracao": {
+    "aplicada": false,
+    "vezes": 0,
+    "bloqueada": false,
+    "falhaRecuperavel": null
+  },
+  "comparacao": null,
+  "idempotencia": null,
+  "avisos": [
+    "Ligue um emulador Android ou um aparelho fisico, autorize a depuracao USB e repita."
+  ],
+  "erros": []
+}

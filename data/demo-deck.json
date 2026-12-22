@@ -1,18 +1,139 @@
 {
-  "format": "fluentia-world.deck",
-  "formatVersion": 1,
+  "deckId": "demo-24",
+  "title": "Demonstração Fluentia World — 24 cartões",
+  "description": "6 palavras inglesas com duas aceções cada (12 aceções) × 2 direções = 24 cartões. Todos os conteúdos são fictícios e servem só para demonstração.",
   "senses": [
-    { "id": "interest-finance", "word": "interest", "en": "interest", "pt": "juros", "sense": { "en": "money paid for borrowing money or earned on savings", "pt": "rendimento do capital ou preço pago por um empréstimo" }, "explanation": "Neste sentido, 'interest' refere-se ao rendimento do capital ou ao preço pago por um empréstimo.", "acceptedEn": [], "acceptedPt": ["juro"] },
-    { "id": "interest-curiosity", "word": "interest", "en": "interest", "pt": "interesse", "sense": { "en": "a feeling of wanting to know or learn more", "pt": "sentimento de querer saber ou aprender mais" }, "explanation": "Neste sentido, 'interest' é o sentimento de querer saber ou aprender mais sobre algo.", "acceptedEn": [], "acceptedPt": [] },
-    { "id": "bank-institution", "word": "bank", "en": "bank", "pt": "banco", "sense": { "en": "a financial institution that holds money", "pt": "instituição financeira que guarda dinheiro" }, "explanation": "Neste sentido, 'bank' é a instituição financeira.", "acceptedEn": [], "acceptedPt": ["banco comercial"] },
-    { "id": "bank-river", "word": "bank", "en": "bank", "pt": "margem", "sense": { "en": "the land alongside a river or lake", "pt": "terra ao lado de um rio ou lago" }, "explanation": "Neste sentido, 'bank' é a margem de um rio ou lago.", "acceptedEn": [], "acceptedPt": ["berma"] },
-    { "id": "spring-season", "word": "spring", "en": "spring", "pt": "primavera", "sense": { "en": "the season after winter", "pt": "estação após o inverno" }, "explanation": "Neste sentido, 'spring' é a estação do ano.", "acceptedEn": [], "acceptedPt": [] },
-    { "id": "spring-water", "word": "spring", "en": "spring", "pt": "nascente", "sense": { "en": "a place where water comes out of the ground", "pt": "lugar onde a água sai do solo" }, "explanation": "Neste sentido, 'spring' é uma nascente de água.", "acceptedEn": [], "acceptedPt": ["fonte"] },
-    { "id": "match-game", "word": "match", "en": "match", "pt": "partida", "sense": { "en": "a sports game or contest", "pt": "jogo ou competição desportiva" }, "explanation": "Neste sentido, 'match' é uma partida desportiva.", "acceptedEn": [], "acceptedPt": ["jogo"] },
-    { "id": "match-fire", "word": "match", "en": "match", "pt": "fósforo", "sense": { "en": "a small stick used to start a fire", "pt": "pequeno pau usado para acender fogo" }, "explanation": "Neste sentido, 'match' é um fósforo.", "acceptedEn": [], "acceptedPt": ["palito de fósforo"] },
-    { "id": "light-illumination", "word": "light", "en": "light", "pt": "luz", "sense": { "en": "natural or artificial illumination", "pt": "iluminação natural ou artificial" }, "explanation": "Neste sentido, 'light' é a luz.", "acceptedEn": [], "acceptedPt": [] },
-    { "id": "light-weight", "word": "light", "en": "light", "pt": "leve", "sense": { "en": "not heavy", "pt": "que não tem muito peso" }, "explanation": "Neste sentido, 'light' significa leve (não pesado).", "acceptedEn": [], "acceptedPt": [] },
-    { "id": "bark-tree", "word": "bark", "en": "bark", "pt": "casca", "sense": { "en": "the outer covering of a tree trunk", "pt": "cobertura exterior do tronco de uma árvore" }, "explanation": "Neste sentido, 'bark' é a casca de uma árvore.", "acceptedEn": [], "acceptedPt": [] },
-    { "id": "bark-dog", "word": "bark", "en": "bark", "pt": "ladrar", "sense": { "en": "the sound a dog makes", "pt": "som que um cão faz" }, "explanation": "Neste sentido, 'bark' é o som que um cão faz (ladrar).", "acceptedEn": [], "acceptedPt": ["latir"] }
+    {
+      "id": "interest-finance",
+      "word": "interest",
+      "en": "interest",
+      "pt": "juros",
+      "sense": {
+        "en": "money paid for borrowing money or earned on savings",
+        "pt": "rendimento do capital ou preço pago por um empréstimo"
+      },
+      "explanation": "“Interest” traduz-se por “juros” quando se refere ao preço do dinheiro (ex.: interest rate, taxa de juros; bank interest, juros do banco). O outro sentido da palavra, “interesse”, é curiosidade ou atenção."
+    },
+    {
+      "id": "interest-curiosity",
+      "word": "interest",
+      "en": "interest",
+      "pt": "interesse",
+      "sense": {
+        "en": "curiosity or attention that something or someone receives",
+        "pt": "curiosidade ou atenção por algo ou alguém"
+      },
+      "explanation": "“Interest” traduz-se por “interesse” quando significa curiosidade, atenção ou vontade de saber mais (ex.: to show interest, mostrar interesse). Para o preço do dinheiro, a tradução é “juros”."
+    },
+    {
+      "id": "bank-institution",
+      "word": "bank",
+      "en": "bank",
+      "pt": "banco",
+      "sense": {
+        "en": "institution that keeps and lends money",
+        "pt": "instituição que guarda e empresta dinheiro"
+      },
+      "explanation": "“Bank” traduz-se por “banco” quando se fala da instituição que guarda e empresta dinheiro (ex.: bank account, conta bancária). O outro sentido, “margem”, é a terra junto a um rio."
+    },
+    {
+      "id": "bank-river",
+      "word": "bank",
+      "en": "bank",
+      "pt": "margem",
+      "sense": {
+        "en": "the land along the side of a river",
+        "pt": "terra junto à beira de um rio"
+      },
+      "explanation": "“Bank” traduz-se por “margem” quando se fala da terra junto à beira de um rio (ex.: the bank of the river, a margem do rio). Para a instituição financeira, a tradução é “banco”."
+    },
+    {
+      "id": "spring-season",
+      "word": "spring",
+      "en": "spring",
+      "pt": "primavera",
+      "sense": {
+        "en": "the season of the year between winter and summer",
+        "pt": "estação do ano que segue o inverno"
+      },
+      "explanation": "“Spring” traduz-se por “primavera” quando se fala da estação do ano (ex.: spring flowers, flores de primavera). O outro sentido, “mola”, é a peça de metal que volta à forma."
+    },
+    {
+      "id": "spring-coil",
+      "word": "spring",
+      "en": "spring",
+      "pt": "mola",
+      "sense": {
+        "en": "a piece of metal that bends and returns to its shape when pressed",
+        "pt": "peça de metal que se comprime e volta à forma"
+      },
+      "explanation": "“Spring” traduz-se por “mola” quando se fala da peça de metal que se comprime e volta à forma (ex.: the spring of a watch, a mola de um relógio). Para a estação do ano, a tradução é “primavera”."
+    },
+    {
+      "id": "match-game",
+      "word": "match",
+      "en": "match",
+      "pt": "partida",
+      "sense": {
+        "en": "a game or contest between two sides",
+        "pt": "jogo ou confronto entre dois lados"
+      },
+      "explanation": "“Match” traduz-se por “partida” quando se fala de um jogo ou confronto entre dois lados (ex.: a football match, uma partida de futebol). O outro sentido, “fósforo”, é o pequeno pau que faz lume."
+    },
+    {
+      "id": "match-fire",
+      "word": "match",
+      "en": "match",
+      "pt": "fósforo",
+      "sense": {
+        "en": "a small stick that is struck to make a flame",
+        "pt": "pequeno pau que se acende para fazer lume"
+      },
+      "explanation": "“Match” traduz-se por “fósforo” quando se fala do pequeno pau que se acende para fazer lume (ex.: a box of matches, uma caixa de fósforos). Para um jogo ou confronto, a tradução é “partida”."
+    },
+    {
+      "id": "light-illumination",
+      "word": "light",
+      "en": "light",
+      "pt": "luz",
+      "sense": {
+        "en": "brightness that lets you see things",
+        "pt": "claridade que permite ver os objetos"
+      },
+      "explanation": "“Light” traduz-se por “luz” quando se fala da claridade que permite ver (ex.: sunlight, luz do sol; light bulb, lâmpada). O outro sentido, “leve”, significa que tem pouco peso."
+    },
+    {
+      "id": "light-weight",
+      "word": "light",
+      "en": "light",
+      "pt": "leve",
+      "sense": {
+        "en": "not heavy; easy to carry",
+        "pt": "que tem pouco peso e é fácil de transportar"
+      },
+      "explanation": "“Light” traduz-se por “leve” quando significa que tem pouco peso (ex.: a light bag, uma mala leve). Para a claridade, a tradução é “luz”."
+    },
+    {
+      "id": "bark-tree",
+      "word": "bark",
+      "en": "bark",
+      "pt": "casca",
+      "sense": {
+        "en": "the outer covering of a tree trunk",
+        "pt": "camada exterior do tronco de uma árvore"
+      },
+      "explanation": "“Bark” traduz-se por “casca” quando se fala da camada exterior do tronco de uma árvore (ex.: tree bark, casca de árvore). O outro sentido, “ladrar”, é o som do cão."
+    },
+    {
+      "id": "bark-dog",
+      "word": "bark",
+      "en": "bark",
+      "pt": "ladrar",
+      "sense": {
+        "en": "to make the short loud sound of a dog",
+        "pt": "emitir o som curto e forte de um cão"
+      },
+      "explanation": "“Bark” traduz-se por “ladrar” quando se fala do som curto e forte de um cão (ex.: the dog barks, o cão ladra). Para a camada da árvore, a tradução é “casca”."
+    }
   ]
 }

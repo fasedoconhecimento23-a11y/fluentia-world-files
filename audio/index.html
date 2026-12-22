@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#123b3a">
+<title>FLUENTIA WORLD — Audição offline</title>
+<link rel="icon" href="../icons/icon.svg">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <div class="brand">FLUENTIA WORLD</div>
+      <h1>Audição offline</h1>
+    </div>
+    <span id="offline-badge" class="offline-badge" data-state="pending">Offline: a preparar…</span>
+  </header>
+
+  <main class="main">
+    <div id="catalog-warning" class="warning-banner" role="alert" hidden></div>
+
+    <section id="loading" class="card loading-card">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>A carregar a demonstração…</p>
+    </section>
+
+    <section id="exercise" class="exercise" hidden aria-labelledby="q-number">
+      <div class="progress-row">
+        <span id="progress-text" class="progress-text"></span>
+        <span id="progress-extra" class="muted small"></span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+
+      <div class="hud" aria-label="Contadores da demonstração">
+        <div class="hud-item"><span class="hud-label">Tentativas</span><strong id="hud-attempts">0</strong></div>
+        <div class="hud-item"><span class="hud-label">Acertos</span><strong id="hud-correct">0</strong></div>
+        <div class="hud-item"><span class="hud-label">Saltos</span><strong id="hud-skipped">0</strong></div>
+        <div class="hud-item"><span class="hud-label">Pontos</span><strong id="hud-points">0</strong></div>
+      </div>
+
+      <div id="flash" class="flash" role="status" aria-live="polite" hidden></div>
+
+      <article class="card question-card">
+        <div class="question-meta">
+          <span id="q-number" class="pill">Pergunta</span>
+          <span id="q-recording" class="recording-title"></span>
+        </div>
+        <p id="question-prompt" class="prompt"></p>
+
+        <div id="audio-box" class="audio-box" data-status="ready">
+          <div class="audio-art" aria-hidden="true">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+            <span class="bar bar-4"></span>
+          </div>
+          <div class="audio-copy">
+            <p id="audio-status" class="audio-status" aria-live="polite">Pronto para ouvir.</p>
+            <p id="audio-sub" class="audio-sub">Toque em «Ouvir» para iniciar a gravação local.</p>
+          </div>
+          <button id="btn-listen" type="button" class="btn btn-listen" aria-describedby="audio-status">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12Zm-2.5-8.8v2.06a6.99 6.99 0 0 1 0 13.48v2.06a9 9 0 0 0 0-17.6Z"/></svg>
+            <span id="btn-listen-label">Ouvir</span>
+          </button>
+        </div>
+
+        <div id="audio-error" class="audio-error" role="alert" hidden>
+          <div class="error-head">
+            <span class="error-mark" aria-hidden="true">!</span>
+            <strong id="audio-error-title"></strong>
+          </div>
+          <p id="audio-error-message"></p>
+          <p class="error-safe">Saída segura: tentar novamente ou saltar não gasta tentativa nem tira pontos.</p>
+        </div>
+      </article>
+
+      <div class="options-block">
+        <p id="options-hint" class="options-hint"></p>
+        <div id="options" class="options" role="group" aria-label="Respostas possíveis"></div>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+      <div class="actions">
+        <button id="btn-skip" type="button" class="btn btn-skip">Saltar pergunta</button>
+        <button id="btn-next" type="button" class="btn btn-primary" hidden>Próxima pergunta</button>
+      </div>
+      <p class="skip-note">Saltar não conta como acerto. Enquanto o áudio não tocar, repetir ou saltar não gasta tentativa nem tira pontos.</p>
+    </section>
+
+    <section id="summary" class="card summary" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <details class="notes">
+      <summary>Como funciona esta demonstração</summary>
+      <p>Os três sons são sinais sintéticos de teste, não são gravações de voz. O leitor procura cada gravação pelo ID no catálogo local e só toca depois de tocar em «Ouvir».</p>
+      <p>Se um ficheiro faltar, estiver ilegível ou o browser bloquear a reprodução, a pergunta mostra o motivo e permite tentar novamente ou saltar sem penalização. Não há voz de sistema nem gravações alternativas descarregadas da rede.</p>
+    </details>
+    <p class="tiny">Demonstração local · dados fictícios · sem serviços externos</p>
+  </footer>
+</div>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

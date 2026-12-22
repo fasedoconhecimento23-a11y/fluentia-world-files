@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 99,
+  "userId": "aluno-demo-001",
+  "progress": {
+    "levels": {
+      "1": { "completed": true, "bestScore": 850, "stars": 3, "attempts": 3 },
+      "2": { "completed": true, "bestScore": 720, "stars": 2, "attempts": 5 }
+    }
+  },
+  "favorites": ["word-bank", "word-spring"],
+  "suspendedSession": {
+    "sessionId": "sessao-demo-2026-12-20",
+    "level": 3,
+    "questionIndex": 4,
+    "pendingAnswer": "juros compostos",
+    "savedAt": "2026-12-20T17:45:00.000Z"
+  },
+  "voice": {
+    "enabled": true,
+    "rate": 0.9,
+    "pitch": 1.05,
+    "language": "en-US"
+  }
+}

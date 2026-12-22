@@ -1,0 +1,254 @@
+{
+  "bench": "fluentia-update-bench",
+  "versao": "1.0.0",
+  "geradoEm": "2026-12-22T04:34:08.447Z",
+  "cenario": "success",
+  "ambiente": "aparelho-fisico",
+  "dispositivo": {
+    "serial": "R58M-BENCH",
+    "type": "aparelho-fisico",
+    "qemu": "0",
+    "characteristics": "phone",
+    "hardware": "qcom",
+    "model": "Pixel 8 Bench",
+    "android": "15",
+    "simulated": true
+  },
+  "pacote": "com.fluentia.world.bench",
+  "apks": {
+    "a": {
+      "caminho": ".tmp-examples/app-a.apk",
+      "package": "com.fluentia.world.bench",
+      "versionCode": 1,
+      "versionName": "1.0-bench-A",
+      "debuggable": true,
+      "certSha256": "5137d242817f30ece67ef1f659277322f3217c2f54a7220ee9b22c1cea9dd9b3"
+    },
+    "b": {
+      "caminho": ".tmp-examples/app-b.apk",
+      "package": "com.fluentia.world.bench",
+      "versionCode": 2,
+      "versionName": "2.0-bench-B",
+      "debuggable": true,
+      "certSha256": "5137d242817f30ece67ef1f659277322f3217c2f54a7220ee9b22c1cea9dd9b3"
+    }
+  },
+  "instalacaoPorCima": "NAO_EXECUTADA",
+  "simulado": true,
+  "passos": [
+    {
+      "passo": "Procurar adb",
+      "ok": true,
+      "detalhe": "tests/helpers/fake-adb.js"
+    },
+    {
+      "passo": "Classificar dispositivo",
+      "ok": true,
+      "detalhe": "aparelho-fisico (R58M-BENCH, Pixel 8 Bench)"
+    },
+    {
+      "passo": "Ler APKs",
+      "ok": true,
+      "detalhe": "A=com.fluentia.world.bench v1; B=com.fluentia.world.bench v2"
+    },
+    {
+      "passo": "Confirmar builds de teste",
+      "ok": true,
+      "detalhe": "android:debuggable=true nas duas APKs"
+    },
+    {
+      "passo": "Instalar versao A",
+      "ok": true,
+      "detalhe": "adb install -r app-a.apk"
+    },
+    {
+      "passo": "Semear dados de prova",
+      "ok": true,
+      "detalhe": "fixture seed-v1; schemaVersion=1; hash=ffca1f5c0d08..."
+    },
+    {
+      "passo": "Ler estado antes",
+      "ok": true,
+      "detalhe": "schemaVersion=1"
+    },
+    {
+      "passo": "Instalar versao B por cima",
+      "ok": true,
+      "detalhe": "adb install -r app-b.apk (sem desinstalar)"
+    },
+    {
+      "passo": "Confirmar versao B instalada",
+      "ok": true,
+      "detalhe": "versionCode=2"
+    },
+    {
+      "passo": "Abrir versao B",
+      "ok": true,
+      "detalhe": "com.fluentia.world.bench/com.fluentia.bench.MainActivity"
+    },
+    {
+      "passo": "Migrar para formato novo",
+      "ok": true,
+      "detalhe": "schemaVersion=2"
+    },
+    {
+      "passo": "Comparar progresso, favoritos, sessao e voz",
+      "ok": true,
+      "detalhe": "todos os dados de negocio iguais"
+    },
+    {
+      "passo": "Reabrir sem migrar duas vezes",
+      "ok": true,
+      "detalhe": "ficheiro igual (migration.count=1); sem nova escrita"
+    }
+  ],
+  "resultado": "passou",
+  "motivo": null,
+  "motivoRejeicao": null,
+  "dadosPreservados": true,
+  "migracao": {
+    "aplicada": true,
+    "vezes": 1,
+    "bloqueada": false,
+    "falhaRecuperavel": null,
+    "interrupcaoDepoisDeGuardar": null
+  },
+  "comparacao": {
+    "ok": true,
+    "differences": []
+  },
+  "idempotencia": {
+    "vezes": 1,
+    "migrationCount": 1,
+    "hashAntesReabrir": "121f0c154d350694ac45d251d62ed01467ca5c58a02a23e7c0eec89283d81a2e",
+    "hashDepois": "121f0c154d350694ac45d251d62ed01467ca5c58a02a23e7c0eec89283d81a2e",
+    "semNovaEscrita": true,
+    "countUm": true
+  },
+  "avisos": [
+    "Ensaio local com adb simulado: nao houve instalacao Android real. A instalacao por cima fica marcada como NAO EXECUTADA."
+  ],
+  "erros": [],
+  "antes": {
+    "versionCode": 1,
+    "versionName": "1.0-bench-A",
+    "fileExists": true,
+    "schemaVersion": 1,
+    "migrationCount": null,
+    "rawHash": "ffca1f5c0d08a51f34b54eb9b89c0b00e9895dd66c5f74423fbb2c99b26fed93",
+    "status": "v1",
+    "biz": {
+      "userId": "aluno-demo-001",
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "bestScore": 850,
+          "stars": 3,
+          "attempts": 3
+        },
+        {
+          "level": 2,
+          "completed": true,
+          "bestScore": 720,
+          "stars": 2,
+          "attempts": 5
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "bestScore": 410,
+          "stars": 1,
+          "attempts": 2
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "bestScore": 0,
+          "stars": 0,
+          "attempts": 0
+        }
+      ],
+      "favorites": [
+        "word-bank",
+        "word-spring",
+        "word-match",
+        "word-light"
+      ],
+      "suspendedSession": {
+        "sessionId": "sessao-demo-2026-12-20",
+        "level": 3,
+        "questionIndex": 4,
+        "pendingAnswer": "juros compostos",
+        "savedAt": "2026-12-20T17:45:00.000Z"
+      },
+      "voice": {
+        "enabled": true,
+        "rate": 0.9,
+        "pitch": 1.05,
+        "locale": "en-US"
+      }
+    }
+  },
+  "depois": {
+    "versionCode": 2,
+    "versionName": "2.0-bench-B",
+    "fileExists": true,
+    "schemaVersion": 2,
+    "migrationCount": 1,
+    "rawHash": "121f0c154d350694ac45d251d62ed01467ca5c58a02a23e7c0eec89283d81a2e",
+    "status": "v2",
+    "biz": {
+      "userId": "aluno-demo-001",
+      "levels": [
+        {
+          "level": 1,
+          "completed": true,
+          "bestScore": 850,
+          "stars": 3,
+          "attempts": 3
+        },
+        {
+          "level": 2,
+          "completed": true,
+          "bestScore": 720,
+          "stars": 2,
+          "attempts": 5
+        },
+        {
+          "level": 3,
+          "completed": false,
+          "bestScore": 410,
+          "stars": 1,
+          "attempts": 2
+        },
+        {
+          "level": 4,
+          "completed": false,
+          "bestScore": 0,
+          "stars": 0,
+          "attempts": 0
+        }
+      ],
+      "favorites": [
+        "word-bank",
+        "word-spring",
+        "word-match",
+        "word-light"
+      ],
+      "suspendedSession": {
+        "sessionId": "sessao-demo-2026-12-20",
+        "level": 3,
+        "questionIndex": 4,
+        "pendingAnswer": "juros compostos",
+        "savedAt": "2026-12-20T17:45:00.000Z"
+      },
+      "voice": {
+        "enabled": true,
+        "rate": 0.9,
+        "pitch": 1.05,
+        "locale": "en-US"
+      }
+    }
+  }
+}

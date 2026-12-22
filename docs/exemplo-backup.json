@@ -1,0 +1,47 @@
+{
+  "format": "fluentia-world.review",
+  "formatVersion": 1,
+  "exportedAt": "2026-12-21T03:10:35.110Z",
+  "attempts": [
+    {
+      "id": "a8613735-c1ed-4937-89b9-cc76db0abaa3",
+      "key": "bank-institution:en-pt",
+      "direction": "en-pt",
+      "response": "ban",
+      "correct": false,
+      "answeredAt": "2026-12-21T03:08:53.915Z",
+      "stepAfter": 0,
+      "dueAtAfter": "2026-12-21T03:18:53.915Z"
+    },
+    {
+      "id": "2703fb1b-64ce-4a26-a8f4-602c8b8778b3",
+      "key": "bank-river:en-pt",
+      "direction": "en-pt",
+      "response": "  Margem! ",
+      "correct": true,
+      "answeredAt": "2026-12-21T03:09:12.877Z",
+      "stepAfter": 1,
+      "dueAtAfter": "2026-12-22T03:09:12.877Z"
+    },
+    {
+      "id": "d8f27878-18c8-43fc-8da5-8103af5af003",
+      "key": "bark-dog:en-pt",
+      "direction": "en-pt",
+      "response": "ladrar",
+      "correct": true,
+      "answeredAt": "2026-12-21T03:09:35.135Z",
+      "stepAfter": 1,
+      "dueAtAfter": "2026-12-22T03:09:35.135Z"
+    },
+    {
+      "id": "8292b5ff-698e-41cc-b9d3-2f250fc64285",
+      "key": "bark-tree:en-pt",
+      "direction": "en-pt",
+      "response": "casca",
+      "correct": true,
+      "answeredAt": "2026-12-21T03:10:11.940Z",
+      "stepAfter": 1,
+      "dueAtAfter": "2026-12-22T03:10:11.940Z"
+    }
+  ]
+}

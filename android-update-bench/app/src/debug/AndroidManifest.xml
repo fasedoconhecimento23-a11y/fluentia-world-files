@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- PONTO DE TESTE: so existe no build type debug (APKs de teste).
+         Nunca e incluido em release/producao. -->
+    <application>
+        <receiver
+            android:name="com.fluentia.bench.BenchControlReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.fluentia.world.bench.action.BENCH_SEED" />
+                <action android:name="com.fluentia.world.bench.action.BENCH_DUMP" />
+                <action android:name="com.fluentia.world.bench.action.BENCH_FAULT" />
+                <action android:name="com.fluentia.world.bench.action.BENCH_CLEAR_FAULT" />
+                <action android:name="com.fluentia.world.bench.action.BENCH_INFO" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

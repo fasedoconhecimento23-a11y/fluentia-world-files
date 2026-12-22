@@ -1,0 +1,17 @@
+{
+  "name": "fluentia-android-update-bench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bancada local para verificar atualizacoes Android por cima sem perda de progresso (dados e assinatura de teste).",
+  "scripts": {
+    "test": "node --test tests/*.spec.js",
+    "bench": "node tools/update-bench.js",
+    "assets": "node tools/build-demo-assets.js",
+    "relatorios": "node tools/make-examples.js",
+    "demo:web": "node tools/serve-web.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lote de demonstração — 60 cartões — Relatório de conteúdos</title>
+<style>
+:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1c2a29;--muted:#5c6967;--line:#dcd6c8;--teal:#123b3a;--teal-soft:#e4efec;--red:#9b2c1c;--red-bg:#fde9e4;--amber:#825100;--amber-bg:#fff1d6;--green:#1d5b43;--green-bg:#e2f3e8;--blue:#274b73;--blue-bg:#e7eff8;--shadow:0 1px 2px rgba(28,42,41,.06),0 8px 24px rgba(28,42,41,.05);--radius:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+code{font-family:var(--mono);font-size:.86em}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.hero{background:linear-gradient(160deg,#0f3231 0%,#164744 70%,#1d5450 100%);color:#f7f3e8;padding:34px 0 30px}
+.hero .wrap{display:flex;flex-direction:column;gap:14px}
+.brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#a9d6cd}
+.hero h1{font:700 clamp(26px,3.6vw,40px)/1.15 var(--serif);margin:0;max-width:900px;letter-spacing:-.01em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:#cfe6df;font-size:13px}
+.hero-meta code{color:#fff3d6}
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.status-pill{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:13px;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.status-blocked{background:#ffe0d8;color:#7a1f11}
+.status-review{background:#fff0cd;color:#6f4700}
+.topnav{background:#0c2827;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
+.topnav .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.topnav a{color:#cfe6df;text-decoration:none;padding:6px 10px;border-radius:8px}
+.topnav a:hover,.topnav a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+main{padding:26px 0 48px;display:flex;flex-direction:column;gap:20px}
+.disclaimer{background:#fff6df;border:1px solid #ead39a;border-left:5px solid #c98a12;border-radius:12px;padding:15px 18px;display:flex;gap:13px;align-items:flex-start;color:#4d3508;font-size:14px}
+.disclaimer .mark{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#c98a12;color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--serif);margin-top:1px}
+.disclaimer strong{display:block;color:#3d2a05;margin-bottom:2px}
+.summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.summary-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 17px;box-shadow:var(--shadow);min-width:0}
+.summary-card .label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.summary-card .value{font:700 32px/1.1 var(--serif);margin:7px 0 4px;color:var(--teal)}
+.summary-card .sub{font-size:12px;color:var(--muted)}
+.summary-card.is-blockers .value{color:var(--red)}
+.summary-card.is-warnings .value{color:var(--amber)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;min-width:0}
+.panel h2{font:700 24px/1.2 var(--serif);margin:0 0 4px;color:var(--teal)}
+.panel h3{font:700 15px/1.3 var(--sans);margin:18px 0 8px;color:var(--teal)}
+.section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:12px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+p{margin:.35em 0 .8em}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(150px,210px)) minmax(200px,1fr);gap:12px;align-items:end;padding:14px;background:#f8f4ea;border:1px solid var(--line);border-radius:12px;margin:4px 0 12px}
+.field-group{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field-group label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+select,input[type="search"]{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid #c9c2b2;border-radius:9px;padding:9px 11px;min-height:40px;width:100%}
+select:focus-visible,input[type="search"]:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2f9589;outline-offset:2px}
+.filter-status{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:13px;color:var(--muted)}
+.filter-status strong{color:var(--ink)}
+.btn-reset{font:inherit;font-size:13px;background:transparent;border:1px solid #c9c2b2;border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--teal)}
+.btn-reset:hover{background:#f0ece2}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:10px 12px;background:#f7f3e9;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #ece7dc;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fcfaf4}
+.badge{display:inline-flex;align-items:center;border-radius:999px;font-size:11.5px;font-weight:700;padding:3px 9px;line-height:1.35;white-space:nowrap}
+.badge-bloqueio{background:var(--red-bg);color:var(--red)}
+.badge-aviso{background:var(--amber-bg);color:var(--amber)}
+.badge-ok{background:var(--green-bg);color:var(--green)}
+.badge-dir{font-weight:650;background:#eef0ea;color:#39423f;border:1px solid #dfe3da}
+.badge-dir-en-pt{background:var(--teal-soft);color:#15514a;border-color:#c7e0da}
+.badge-dir-pt-en{background:var(--blue-bg);color:var(--blue);border-color:#cddcee}
+.badge-dir-lote{background:#f0ede5;color:#5d5748}
+.card-id{font-weight:650;color:#173b3a;overflow-wrap:anywhere}
+.field{color:#4b3a6b;overflow-wrap:anywhere}
+.code-small{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:3px;overflow-wrap:anywhere}
+.source{font-size:12px;font-weight:650}
+.source-validacao{color:#15514a}
+.source-comparacao{color:#7a4a00}
+.reason{max-width:640px}
+.change{margin-top:7px;font-size:12px;display:flex;flex-wrap:wrap;gap:5px 7px;align-items:baseline}
+.change-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--muted)}
+.change code{background:#f4f1e9;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+.arrow{color:var(--muted)}
+.empty-cell{text-align:center;color:var(--muted);padding:22px!important}
+.pill{display:inline-block;font:700 12px/1.2 var(--sans);padding:3px 8px;border-radius:999px;background:#eee9dd;color:#4f4a3e;vertical-align:middle}
+.pill-added{background:var(--green-bg);color:var(--green)}
+.pill-removed{background:var(--red-bg);color:var(--red)}
+.pill-changed{background:var(--amber-bg);color:var(--amber)}
+.mini-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.mini-stat{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff}
+.mini-stat strong{display:block;font:700 24px/1.1 var(--serif)}
+.mini-stat span{font-size:12px;color:var(--muted)}
+.mini-added strong{color:var(--green)}.mini-changed strong{color:var(--amber)}.mini-removed strong{color:var(--red)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.compare-box{border:1px solid var(--line);border-radius:11px;padding:10px 14px 12px;background:#fff;min-width:0}
+.compare-box h3{margin:4px 0 8px}
+.change-list{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:5px}
+.change-list code{overflow-wrap:anywhere}
+.rename-note{color:var(--red);font-size:12px}
+.callout-inline{background:#fff3e6;border:1px solid #eed3b5;border-radius:10px;padding:9px 12px;font-size:13px;margin:10px 0 0;color:#5b3514}
+.value-before,.value-after{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-width:360px}
+.value-before{color:#7a2c1f;background:#fff4f0;padding:3px 6px;border-radius:5px}
+.value-after{color:#1d5b43;background:#eff9f3;padding:3px 6px;border-radius:5px}
+.cards-table td{font-size:13px}
+.prompt-text{min-width:190px;max-width:310px}
+.answers{display:flex;flex-wrap:wrap;gap:4px;min-width:120px}
+.answer-chip{background:#f1eee4;border:1px solid #e2dccd;border-radius:6px;padding:1px 7px;font-size:12.5px;white-space:nowrap}
+.example-text{font-size:12px;color:var(--muted);margin-top:3px;max-width:250px}
+.missing{color:var(--red);font-weight:650}
+.noscript{background:#fff0cd;border:1px solid #e2c47c;border-radius:10px;padding:10px 13px;font-size:13px;margin-bottom:10px}
+.foot{border-top:1px solid var(--line);margin-top:6px;padding-top:16px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:980px){.summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-group-search{grid-column:1/-1}}
+@media(max-width:680px){.wrap{padding:0 14px}.hero{padding:24px 0 22px}.panel{padding:17px 14px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}th{white-space:normal}}
+@media print{.topnav,.filters,.btn-reset{display:none!important}.hero{background:#fff!important;color:#000!important}.hero code,.hero-meta,.brand{color:#333!important}.panel{box-shadow:none}.table-wrap{overflow:visible}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-row">
+      <div>
+        <div class="brand">FLUENTIA WORLD · Validador de conteúdos</div>
+        <h1>Lote de demonstração — 60 cartões</h1>
+      </div>
+      <span class="status-pill status-blocked">9 bloqueios · requer correção</span>
+    </div>
+    <div class="hero-meta">
+      <span>Lote <code>demo-60</code></span>
+      <span>Formato <code>fluentia-world.content</code> v1</span>
+      <span>Locale <code>pt-PT</code></span>
+      <span>Gerado em <code>2026-12-21T08:05:37.264Z</code></span>
+    </div>
+  </div>
+</header>
+<nav class="topnav" aria-label="Secções do relatório">
+  <div class="wrap">
+    <a href="#resumo">Resumo</a>
+    <a href="#achados">Bloqueios e avisos</a>
+    <a href="#comparacao">Comparação</a>
+    <a href="#cartoes">Cartões</a>
+    <a href="#formato">Formato e limites</a>
+  </div>
+</nav>
+<main class="wrap">
+  <section class="disclaimer" id="resumo" aria-label="Limite das verificações automáticas">
+    <span class="mark" aria-hidden="true">!</span>
+    <div><strong>Passar nas verificações automáticas não valida traduções.</strong>As verificações automáticas confirmam estrutura, IDs e referências. Não avaliam a naturalidade nem a adequação PT-PT das traduções. Um lote sem bloqueios não é uma aprovação linguística: os avisos exigem revisão humana.</div>
+  </section>
+
+  <section class="summary-grid" aria-label="Resumo do lote">
+    <div class="summary-card">
+      <div class="label">Cartões</div>
+      <div class="value">60</div>
+      <div class="sub">30 EN → PT · 30 PT → EN</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Palavras e aceções</div>
+      <div class="value">24 / 30</div>
+      <div class="sub">31 exemplos · 66 respostas aceites</div>
+    </div>
+    <div class="summary-card is-blockers">
+      <div class="label">Bloqueios objetivos</div>
+      <div class="value">7</div>
+      <div class="sub">na validação do lote atual</div>
+    </div>
+    <div class="summary-card is-warnings">
+      <div class="label">Avisos para revisão humana</div>
+      <div class="value">67</div>
+      <div class="sub">a ferramenta não certifica naturalidade</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">Comparação de lotes</div>
+      <div class="value">1 / 1 / 1</div><div class="sub">acrescentados / alterados / retirados · 2 bloqueios e 0 avisos</div>
+    </div>
+  </section>
+
+  <section class="panel" id="achados">
+    <div class="section-head">
+      <div>
+        <h2>Bloqueios e avisos</h2>
+        <p class="muted">Cada linha indica o cartão, o campo e o motivo. <strong>Bloqueios</strong> são objetivos e impedem a aprovação automática; <strong>avisos</strong> pedem revisão humana e não podem ser resolvidos pela ferramenta.</p>
+      </div>
+    </div>
+    <noscript><div class="noscript">Os filtros precisam de JavaScript. Sem JavaScript, todos os achados ficam visíveis abaixo.</div></noscript>
+    <div class="filters" role="group" aria-label="Filtros dos achados">
+      <div class="field-group">
+        <label for="filtro-gravidade">Gravidade</label>
+        <select id="filtro-gravidade"><option value="all">Todas as gravidades</option><option value="bloqueio">Só bloqueios</option><option value="aviso">Só avisos</option></select>
+      </div>
+      <div class="field-group">
+        <label for="filtro-direcao">Direção de tradução</label>
+        <select id="filtro-direcao"><option value="all">Todas as direções</option><option value="en-pt">EN → PT</option><option value="pt-en">PT → EN</option><option value="lote">Lote inteiro</option></select>
+      </div>
+      <div class="field-group">
+        <label for="filtro-origem">Origem</label>
+        <select id="filtro-origem"><option value="all">Todas as origens</option><option value="validacao">Validação</option><option value="comparacao">Comparação</option></select>
+      </div>
+      <div class="field-group filter-group-search">
+        <label for="filtro-texto">Pesquisar (cartão, campo, motivo)</label>
+        <input id="filtro-texto" type="search" placeholder="Ex.: juros, acceptedAnswers, ID…" autocomplete="off">
+      </div>
+    </div>
+    <div class="filter-status">
+      <span id="filtro-contagem" aria-live="polite">A mostrar <strong>76</strong> de 76 achados.</span>
+      <button type="button" class="btn-reset" id="filtro-limpar">Limpar filtros</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table findings-table" id="tabela-achados">
+        <thead><tr><th>Gravidade</th><th>Origem</th><th>Cartão</th><th>Campo</th><th>Direção</th><th>Motivo</th></tr></thead>
+        <tbody>
+<tr class="finding-row" data-severity="bloqueio" data-direction="en-pt" data-source="validacao" data-search="primary_example_wrong_sense card-interest-finance-en-pt exampleids[0] o primeiro exemplo mostrado &quot;ex-interest-curiosity-1&quot; pertence à aceção &quot;interest-curiosity&quot;, mas o cartão é da aceção &quot;interest-finance&quot;. bloqueio validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-interest-finance-en-pt</code></td>
+  <td data-label="Campo"><code class="field">exampleIds[0]</code><div class="code-small">PRIMARY_EXAMPLE_WRONG_SENSE</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">O primeiro exemplo mostrado &quot;ex-interest-curiosity-1&quot; pertence à aceção &quot;interest-curiosity&quot;, mas o cartão é da aceção &quot;interest-finance&quot;.</div></td>
+</tr>
+<tr class="finding-row" data-severity="bloqueio" data-direction="en-pt" data-source="validacao" data-search="accepted_answer_not_in_options card-journey-trip-en-pt options a resposta aceite «jornada» não aparece em nenhuma opção; o jogador não a pode escolher. bloqueio validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-journey-trip-en-pt</code></td>
+  <td data-label="Campo"><code class="field">options</code><div class="code-small">ACCEPTED_ANSWER_NOT_IN_OPTIONS</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A resposta aceite «jornada» não aparece em nenhuma opção; o jogador não a pode escolher.</div></td>
+</tr>
+<tr class="finding-row" data-severity="bloqueio" data-direction="en-pt" data-source="validacao" data-search="answer_in_multiple_options card-match-fire-en-pt options a resposta aceite «fósforo» está presente em duas ou mais opções: «fósforo» (options[0]), «fosforo» (options[1]). o jogador não distingue a opção correta. bloqueio validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-match-fire-en-pt</code></td>
+  <td data-label="Campo"><code class="field">options</code><div class="code-small">ANSWER_IN_MULTIPLE_OPTIONS</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A resposta aceite «fósforo» está presente em duas ou mais opções: «fósforo» (options[0]), «fosforo» (options[1]). O jogador não distingue a opção correta.</div></td>
+</tr>
+<tr class="finding-row" data-severity="bloqueio" data-direction="en-pt" data-source="validacao" data-search="distributed_id_missing card-ticket-old-en-pt id o id já distribuído &quot;card-ticket-old-en-pt&quot; (aceção &quot;ticket-pass&quot;, direção en-pt) desapareceu do lote. o progresso dos alunos associado a este cartão pode perder-se. bloqueio validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-ticket-old-en-pt</code></td>
+  <td data-label="Campo"><code class="field">id</code><div class="code-small">DISTRIBUTED_ID_MISSING</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">O ID já distribuído &quot;card-ticket-old-en-pt&quot; (aceção &quot;ticket-pass&quot;, direção en-pt) desapareceu do lote. O progresso dos alunos associado a este cartão pode perder-se.</div></td>
+</tr>
+<tr class="finding-row" data-severity="bloqueio" data-direction="pt-en" data-source="validacao" data-search="question_without_sense card-clock-device-pt-en senseid a pergunta refere a aceção &quot;clock-time&quot;, que não existe no lote. bloqueio validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-clock-device-pt-en</code></td>
+  <td data-label="Campo"><code class="field">senseId</code><div class="code-small">QUESTION_WITHOUT_SENSE</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A pergunta refere a aceção &quot;clock-time&quot;, que não existe no lote.</div></td>
+</tr>
+<tr class="finding-row" data-severity="bloqueio" data-direction="pt-en" data-source="validacao" data-search="missing_example card-peach-fruit-pt-en exampleids o cartão não tem exemplo associado em &quot;exampleids&quot;. bloqueio validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-peach-fruit-pt-en</code></td>
+  <td data-label="Campo"><code class="field">exampleIds</code><div class="code-small">MISSING_EXAMPLE</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">O cartão não tem exemplo associado em &quot;exampleIds&quot;.</div></td>
+</tr>
+<tr class="finding-row" data-severity="bloqueio" data-direction="lote" data-source="validacao" data-search="duplicate_id (lote) examples[30].id id de exemplo duplicado: &quot;ex-bank-river-1&quot; já foi usado em examples[3]. bloqueio validação lote inteiro">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">(lote)</code></td>
+  <td data-label="Campo"><code class="field">examples[30].id</code><div class="code-small">DUPLICATE_ID</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-lote">Lote inteiro</span></td>
+  <td data-label="Motivo"><div class="reason">ID de exemplo duplicado: &quot;ex-bank-river-1&quot; já foi usado em examples[3].</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="accepted_answer_variant_review card-actually-really-en-pt acceptedanswers respostas aceites alternativas: «na verdade», «realmente». a ferramenta não avalia se são variantes naturais em pt-pt, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-actually-really-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">ACCEPTED_ANSWER_VARIANT_REVIEW</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">Respostas aceites alternativas: «na verdade», «realmente». A ferramenta não avalia se são variantes naturais em PT-PT, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-actually-really-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-actually-really-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-bank-institution-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-bank-institution-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-bank-river-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-bank-river-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-bark-dog-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-bark-dog-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-bark-tree-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-bark-tree-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-breakfast-meal-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-breakfast-meal-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-clock-device-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-clock-device-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-coffee-drink-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-coffee-drink-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="accepted_answer_variant_review card-icecream-dessert-en-pt acceptedanswers respostas aceites alternativas: «gelado», «sorvete». a ferramenta não avalia se são variantes naturais em pt-pt, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-icecream-dessert-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">ACCEPTED_ANSWER_VARIANT_REVIEW</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">Respostas aceites alternativas: «gelado», «sorvete». A ferramenta não avalia se são variantes naturais em PT-PT, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-icecream-dessert-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-icecream-dessert-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-interest-curiosity-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-interest-curiosity-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="accepted_answer_variant_review card-interest-finance-en-pt acceptedanswers respostas aceites alternativas: «juros», «juro». a ferramenta não avalia se são variantes naturais em pt-pt, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-interest-finance-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">ACCEPTED_ANSWER_VARIANT_REVIEW</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">Respostas aceites alternativas: «juros», «juro». A ferramenta não avalia se são variantes naturais em PT-PT, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-interest-finance-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-interest-finance-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="accepted_answer_variant_review card-journey-trip-en-pt acceptedanswers respostas aceites alternativas: «viagem», «jornada». a ferramenta não avalia se são variantes naturais em pt-pt, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-journey-trip-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">ACCEPTED_ANSWER_VARIANT_REVIEW</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">Respostas aceites alternativas: «viagem», «jornada». A ferramenta não avalia se são variantes naturais em PT-PT, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-journey-trip-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-journey-trip-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="accepted_answer_variant_review card-lawyer-profession-en-pt acceptedanswers respostas aceites alternativas: «advogado», «advogada». a ferramenta não avalia se são variantes naturais em pt-pt, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-lawyer-profession-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">ACCEPTED_ANSWER_VARIANT_REVIEW</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">Respostas aceites alternativas: «advogado», «advogada». A ferramenta não avalia se são variantes naturais em PT-PT, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-lawyer-profession-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-lawyer-profession-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-lend-money-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-lend-money-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-library-building-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-library-building-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="accepted_answer_variant_review card-lift-device-en-pt acceptedanswers respostas aceites alternativas: «elevador», «ascensor». a ferramenta não avalia se são variantes naturais em pt-pt, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-lift-device-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">ACCEPTED_ANSWER_VARIANT_REVIEW</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">Respostas aceites alternativas: «elevador», «ascensor». A ferramenta não avalia se são variantes naturais em PT-PT, se o registo é adequado ou se alguma deve ser rejeitada; revisão humana necessária.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-lift-device-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-lift-device-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-light-illumination-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-light-illumination-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-light-weight-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-light-weight-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-match-fire-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-match-fire-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-match-game-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-match-game-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-meeting-session-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-meeting-session-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-peach-fruit-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-peach-fruit-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-queue-line-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-queue-line-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-receipt-proof-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-receipt-proof-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-recipe-instructions-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-recipe-instructions-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-sensitive-responsive-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-sensitive-responsive-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-spring-coil-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-spring-coil-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-spring-season-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-spring-season-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-ticket-pass-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-ticket-pass-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="naturalness_unverified card-toilet-room-en-pt acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-toilet-room-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="en-pt" data-source="validacao" data-search="pt_variant_review card-toilet-room-en-pt options[1] a opção «banheiro» é uma forma marcada do português do brasil. confirmar se é um distrator intencional neste lote pt-pt. aviso validação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-toilet-room-en-pt</code></td>
+  <td data-label="Campo"><code class="field">options[1]</code><div class="code-small">PT_VARIANT_REVIEW</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A opção «banheiro» é uma forma marcada do português do Brasil. Confirmar se é um distrator intencional neste lote PT-PT.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-actually-really-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-actually-really-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-bank-institution-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-bank-institution-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-bank-river-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-bank-river-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-bark-dog-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-bark-dog-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-bark-tree-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-bark-tree-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-breakfast-meal-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-breakfast-meal-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-clock-device-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-clock-device-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-coffee-drink-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-coffee-drink-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-icecream-dessert-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-icecream-dessert-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-interest-curiosity-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-interest-curiosity-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-interest-finance-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-interest-finance-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-journey-trip-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-journey-trip-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-lawyer-profession-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-lawyer-profession-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-lend-money-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-lend-money-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-library-building-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-library-building-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-lift-device-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-lift-device-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-light-illumination-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-light-illumination-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-light-weight-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-light-weight-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-match-fire-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-match-fire-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-match-game-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-match-game-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-meeting-session-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-meeting-session-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-peach-fruit-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-peach-fruit-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-queue-line-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-queue-line-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-receipt-proof-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-receipt-proof-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-recipe-instructions-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-recipe-instructions-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-sensitive-responsive-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-sensitive-responsive-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-spring-coil-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-spring-coil-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-spring-season-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-spring-season-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-ticket-pass-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-ticket-pass-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="aviso" data-direction="pt-en" data-source="validacao" data-search="naturalness_unverified card-toilet-room-pt-en acceptedanswers a naturalidade e a adequação pt-pt das traduções, opções, exemplos e explicação não são verificadas automaticamente. este cartão precisa de revisão humana. aviso validação pt → en">
+  <td data-label="Gravidade"><span class="badge badge-aviso">Aviso</span></td>
+  <td data-label="Origem"><span class="source source-validacao">Validação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-toilet-room-pt-en</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">NATURALNESS_UNVERIFIED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Motivo"><div class="reason">A naturalidade e a adequação PT-PT das traduções, opções, exemplos e explicação não são verificadas automaticamente. Este cartão precisa de revisão humana.</div></td>
+</tr>
+<tr class="finding-row" data-severity="bloqueio" data-direction="en-pt" data-source="comparacao" data-search="accepted_answer_removed card-queue-line-en-pt acceptedanswers a resposta aceite «bicha» deixou de ser aceite; quem a escrever passa a receber erro. a pergunta e as opções não mudaram. a opção «bicha» continua a ser apresentada, mas já não é aceite. bloqueio comparação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-comparacao">Comparação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-queue-line-en-pt</code></td>
+  <td data-label="Campo"><code class="field">acceptedAnswers</code><div class="code-small">ACCEPTED_ANSWER_REMOVED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">A resposta aceite «bicha» deixou de ser aceite; quem a escrever passa a receber erro. A pergunta e as opções não mudaram. A opção «bicha» continua a ser apresentada, mas já não é aceite.</div><div class="change"><span class="change-label">Antes</span> <code>«fila», «bicha»</code> <span class="arrow">→</span> <span class="change-label">Depois</span> <code>«fila»</code></div></td>
+</tr>
+<tr class="finding-row" data-severity="bloqueio" data-direction="en-pt" data-source="comparacao" data-search="id_renamed_suspected card-ticket-old-en-pt id o id «card-ticket-old-en-pt» desapareceu e «card-ticket-pass-en-pt» ocupa a mesma aceção («ticket-pass») e direção (en-pt). se o cartão foi renomeado, o progresso dos alunos fica associado ao id antigo. alteração de id já distribuído. bloqueio comparação en → pt">
+  <td data-label="Gravidade"><span class="badge badge-bloqueio">Bloqueio</span></td>
+  <td data-label="Origem"><span class="source source-comparacao">Comparação</span></td>
+  <td data-label="Cartão"><code class="card-id">card-ticket-old-en-pt</code></td>
+  <td data-label="Campo"><code class="field">id</code><div class="code-small">ID_RENAMED_SUSPECTED</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Motivo"><div class="reason">O ID «card-ticket-old-en-pt» desapareceu e «card-ticket-pass-en-pt» ocupa a mesma aceção («ticket-pass») e direção (en-pt). Se o cartão foi renomeado, o progresso dos alunos fica associado ao ID antigo. Alteração de ID já distribuído.</div><div class="change"><span class="change-label">Antes</span> <code>«card-ticket-old-en-pt»</code> <span class="arrow">→</span> <span class="change-label">Depois</span> <code>«card-ticket-pass-en-pt»</code></div></td>
+</tr>
+          <tr id="sem-resultados" hidden><td colspan="6" class="empty-cell">Nenhum achado corresponde aos filtros escolhidos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="comparacao">
+  <div class="section-head">
+    <div>
+      <h2>Comparação entre lotes</h2>
+      <p class="muted">Lote anterior <code>demo-60-anterior</code> → lote novo <code>demo-60</code>. Os ficheiros originais não são alterados.</p>
+    </div>
+  </div>
+  <div class="mini-stats">
+    <div class="mini-stat mini-added"><strong>1</strong><span>acrescentados</span></div>
+    <div class="mini-stat mini-changed"><strong>1</strong><span>alterados</span></div>
+    <div class="mini-stat mini-removed"><strong>1</strong><span>retirados</span></div>
+    <div class="mini-stat"><strong>58</strong><span>sem alterações</span></div>
+  </div>
+  <p class="callout-inline"><strong>1 ID perdido com provável substituição:</strong> <code>card-ticket-old-en-pt</code> → <code>card-ticket-pass-en-pt</code>. O progresso existente está associado ao ID antigo.</p>
+  <div class="compare-grid">
+    <div class="compare-box">
+      <h3>Acrescentados <span class="pill pill-added">1</span></h3>
+      <ul class="change-list"><li><code>card-ticket-pass-en-pt</code> <span class="badge badge-dir badge-dir-en-pt">EN → PT</span> <span class="muted">aceção ticket-pass</span></li></ul>
+    </div>
+    <div class="compare-box">
+      <h3>Retirados <span class="pill pill-removed">1</span></h3>
+      <ul class="change-list"><li><code>card-ticket-old-en-pt</code> <span class="badge badge-dir badge-dir-en-pt">EN → PT</span> <span class="muted">aceção ticket-pass</span> <span class="rename-note">→ provável novo ID <code>card-ticket-pass-en-pt</code></span></li></ul>
+    </div>
+  </div>
+  <h3>Cartões alterados <span class="pill pill-changed">1</span></h3>
+  <div class="table-wrap"><table class="data-table compare-table">
+  <thead><tr><th>Cartão</th><th>Direção</th><th>Campo</th><th>Antes</th><th>Depois</th></tr></thead>
+  <tbody><tr>
+  <td><code>card-queue-line-en-pt</code><div class="code-small">queue-line</div></td>
+  <td><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td><code class="field">acceptedAnswers</code></td>
+  <td><code class="value-before">«fila», «bicha»</code></td>
+  <td><code class="value-after">«fila»</code></td>
+</tr></tbody>
+</table></div>
+  <p class="muted small">Mudanças nas respostas aceites e nos IDs com risco para o progresso aparecem destacadas na tabela de bloqueios e avisos.</p>
+</section>
+
+  <section class="panel" id="cartoes">
+  <div class="section-head">
+    <div>
+      <h2>Cartões do lote <span class="pill">60</span></h2>
+      <p class="muted">Cada pergunta é um cartão. O primeiro exemplo de cada cartão é o que deve aparecer depois do acerto. Os estados contam achados da validação e da comparação.</p>
+    </div>
+  </div>
+  <div class="table-wrap"><table class="data-table cards-table">
+  <thead><tr><th>Cartão</th><th>Direção</th><th>Pergunta</th><th>Respostas aceites</th><th>1.º exemplo</th><th>Estado</th></tr></thead>
+  <tbody><tr data-card-id="card-interest-finance-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-interest-finance-en-pt</code><div class="code-small">aceção: interest-finance</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The bank charges ___ on the loan.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">juros</span> <span class="answer-chip">juro</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-interest-curiosity-1</code><div class="example-text">She showed no interest in the film.</div></td>
+  <td data-label="Estado"><span class="badge badge-bloqueio">1 bloqueio</span> <span class="badge badge-aviso">2 avisos</span></td>
+</tr>
+<tr data-card-id="card-interest-finance-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-interest-finance-pt-en</code><div class="code-small">aceção: interest-finance</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">O banco cobra ___ sobre o empréstimo.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">interest</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-interest-finance-1</code><div class="example-text">The bank charges interest on the loan.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-interest-curiosity-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-interest-curiosity-en-pt</code><div class="code-small">aceção: interest-curiosity</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">She showed no ___ in the film.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">interesse</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-interest-curiosity-1</code><div class="example-text">She showed no interest in the film.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-interest-curiosity-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-interest-curiosity-pt-en</code><div class="code-small">aceção: interest-curiosity</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Ela não mostrou ___ pelo filme.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">interest</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-interest-curiosity-1</code><div class="example-text">She showed no interest in the film.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-bank-institution-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-bank-institution-en-pt</code><div class="code-small">aceção: bank-institution</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">I keep my savings at that ___.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">banco</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-bank-institution-1</code><div class="example-text">I keep my savings at that bank.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-bank-institution-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-bank-institution-pt-en</code><div class="code-small">aceção: bank-institution</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Guardo as poupanças naquele ___.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">bank</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-bank-institution-1</code><div class="example-text">I keep my savings at that bank.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-bank-river-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-bank-river-en-pt</code><div class="code-small">aceção: bank-river</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">We sat on the ___ of the river.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">margem</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-bank-river-1</code><div class="example-text">We sat on the bank of the river.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-bank-river-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-bank-river-pt-en</code><div class="code-small">aceção: bank-river</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Sentámo-nos na ___ do rio.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">bank</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-bank-river-1</code><div class="example-text">We sat on the bank of the river.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-spring-season-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-spring-season-en-pt</code><div class="code-small">aceção: spring-season</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The flowers open in ___.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">primavera</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-spring-season-1</code><div class="example-text">The flowers open in spring.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-spring-season-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-spring-season-pt-en</code><div class="code-small">aceção: spring-season</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">As flores abrem na ___.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">spring</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-spring-season-1</code><div class="example-text">The flowers open in spring.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-spring-coil-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-spring-coil-en-pt</code><div class="code-small">aceção: spring-coil</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The ___ inside the pen is broken.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">mola</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-spring-coil-1</code><div class="example-text">The spring inside the pen is broken.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-spring-coil-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-spring-coil-pt-en</code><div class="code-small">aceção: spring-coil</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">A ___ dentro da caneta está partida.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">spring</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-spring-coil-1</code><div class="example-text">The spring inside the pen is broken.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-match-game-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-match-game-en-pt</code><div class="code-small">aceção: match-game</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The football ___ starts at five.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">partida</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-match-game-1</code><div class="example-text">The football match starts at five.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-match-game-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-match-game-pt-en</code><div class="code-small">aceção: match-game</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">A ___ de futebol começa às cinco.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">match</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-match-game-1</code><div class="example-text">The football match starts at five.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-match-fire-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-match-fire-en-pt</code><div class="code-small">aceção: match-fire</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">He lit a ___ to see the path.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">fósforo</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-match-fire-1</code><div class="example-text">He lit a match to see the path.</div></td>
+  <td data-label="Estado"><span class="badge badge-bloqueio">1 bloqueio</span> <span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-match-fire-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-match-fire-pt-en</code><div class="code-small">aceção: match-fire</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Acendeu um ___ para ver o caminho.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">match</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-match-fire-1</code><div class="example-text">He lit a match to see the path.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-light-illumination-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-light-illumination-en-pt</code><div class="code-small">aceção: light-illumination</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Turn on the ___, please.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">luz</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-light-illumination-1</code><div class="example-text">Turn on the light, please.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-light-illumination-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-light-illumination-pt-en</code><div class="code-small">aceção: light-illumination</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Acenda a ___, por favor.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">light</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-light-illumination-1</code><div class="example-text">Turn on the light, please.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-light-weight-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-light-weight-en-pt</code><div class="code-small">aceção: light-weight</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">This box is ___ enough to carry.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">leve</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-light-weight-1</code><div class="example-text">This box is light enough to carry.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-light-weight-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-light-weight-pt-en</code><div class="code-small">aceção: light-weight</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Esta caixa é ___ o suficiente para transportar.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">light</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-light-weight-1</code><div class="example-text">This box is light enough to carry.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-bark-tree-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-bark-tree-en-pt</code><div class="code-small">aceção: bark-tree</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The ___ of the oak is rough.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">casca</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-bark-tree-1</code><div class="example-text">The bark of the oak is rough.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-bark-tree-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-bark-tree-pt-en</code><div class="code-small">aceção: bark-tree</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">A ___ do carvalho é rugosa.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">bark</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-bark-tree-1</code><div class="example-text">The bark of the oak is rough.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-bark-dog-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-bark-dog-en-pt</code><div class="code-small">aceção: bark-dog</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The dog will ___ at strangers.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">ladrar</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-bark-dog-1</code><div class="example-text">The dog barks at the postman.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-bark-dog-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-bark-dog-pt-en</code><div class="code-small">aceção: bark-dog</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">O cão vai ___ aos estranhos.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">bark</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-bark-dog-1</code><div class="example-text">The dog barks at the postman.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-queue-line-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-queue-line-en-pt</code><div class="code-small">aceção: queue-line</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The ___ at the bakery is long.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">fila</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-queue-line-1</code><div class="example-text">The queue at the bakery is long.</div></td>
+  <td data-label="Estado"><span class="badge badge-bloqueio">1 bloqueio</span> <span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-queue-line-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-queue-line-pt-en</code><div class="code-small">aceção: queue-line</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">A ___ na padaria é longa.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">queue</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-queue-line-1</code><div class="example-text">The queue at the bakery is long.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-lift-device-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-lift-device-en-pt</code><div class="code-small">aceção: lift-device</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Take the ___ to the third floor.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">elevador</span> <span class="answer-chip">ascensor</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-lift-device-1</code><div class="example-text">Take the lift to the third floor.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">2 avisos</span></td>
+</tr>
+<tr data-card-id="card-lift-device-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-lift-device-pt-en</code><div class="code-small">aceção: lift-device</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Use o ___ até ao terceiro andar.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">elevator</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-lift-device-1</code><div class="example-text">Take the lift to the third floor.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-icecream-dessert-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-icecream-dessert-en-pt</code><div class="code-small">aceção: icecream-dessert</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Would you like a bowl of ___?</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">gelado</span> <span class="answer-chip">sorvete</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-icecream-dessert-1</code><div class="example-text">Would you like a bowl of ice cream?</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">2 avisos</span></td>
+</tr>
+<tr data-card-id="card-icecream-dessert-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-icecream-dessert-pt-en</code><div class="code-small">aceção: icecream-dessert</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Quer uma taça de ___?</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">ice cream</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-icecream-dessert-1</code><div class="example-text">Would you like a bowl of ice cream?</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-toilet-room-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-toilet-room-en-pt</code><div class="code-small">aceção: toilet-room</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Excuse me, where is the ___?</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">casa de banho</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-toilet-room-1</code><div class="example-text">Excuse me, where is the toilet?</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">2 avisos</span></td>
+</tr>
+<tr data-card-id="card-toilet-room-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-toilet-room-pt-en</code><div class="code-small">aceção: toilet-room</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Com licença, onde fica a ___?</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">toilet</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-toilet-room-1</code><div class="example-text">Excuse me, where is the toilet?</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-breakfast-meal-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-breakfast-meal-en-pt</code><div class="code-small">aceção: breakfast-meal</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">We had ___ on the terrace.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">pequeno-almoço</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-breakfast-meal-1</code><div class="example-text">We had breakfast on the terrace.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-breakfast-meal-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-breakfast-meal-pt-en</code><div class="code-small">aceção: breakfast-meal</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Tomámos o ___ no terraço.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">breakfast</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-breakfast-meal-1</code><div class="example-text">We had breakfast on the terrace.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-ticket-pass-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-ticket-pass-en-pt</code><div class="code-small">aceção: ticket-pass</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">I bought a ___ for the concert.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">bilhete</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-ticket-pass-1</code><div class="example-text">I bought a ticket for the concert.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-ticket-pass-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-ticket-pass-pt-en</code><div class="code-small">aceção: ticket-pass</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Comprei um ___ para o concerto.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">ticket</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-ticket-pass-1</code><div class="example-text">I bought a ticket for the concert.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-clock-device-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-clock-device-en-pt</code><div class="code-small">aceção: clock-device</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The ___ in the hall is five minutes fast.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">relógio</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-clock-device-1</code><div class="example-text">The clock in the hall is five minutes fast.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-clock-device-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-clock-device-pt-en</code><div class="code-small">aceção: clock-time</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">O ___ do corredor está cinco minutos adiantado.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">clock</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-clock-device-1</code><div class="example-text">The clock in the hall is five minutes fast.</div></td>
+  <td data-label="Estado"><span class="badge badge-bloqueio">1 bloqueio</span> <span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-peach-fruit-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-peach-fruit-en-pt</code><div class="code-small">aceção: peach-fruit</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">This ___ is sweet and juicy.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">pêssego</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-peach-fruit-1</code><div class="example-text">This peach is sweet and juicy.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-peach-fruit-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-peach-fruit-pt-en</code><div class="code-small">aceção: peach-fruit</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Este ___ é doce e suculento.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">peach</span></div></td>
+  <td data-label="1.º exemplo"><span class="missing">sem exemplo</span></td>
+  <td data-label="Estado"><span class="badge badge-bloqueio">1 bloqueio</span> <span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-coffee-drink-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-coffee-drink-en-pt</code><div class="code-small">aceção: coffee-drink</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">She drinks ___ without sugar.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">café</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-coffee-drink-1</code><div class="example-text">She drinks coffee without sugar.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-coffee-drink-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-coffee-drink-pt-en</code><div class="code-small">aceção: coffee-drink</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Ela bebe ___ sem açúcar.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">coffee</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-coffee-drink-1</code><div class="example-text">She drinks coffee without sugar.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-lawyer-profession-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-lawyer-profession-en-pt</code><div class="code-small">aceção: lawyer-profession</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The ___ explained the contract.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">advogado</span> <span class="answer-chip">advogada</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-lawyer-profession-1</code><div class="example-text">The lawyer explained the contract.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">2 avisos</span></td>
+</tr>
+<tr data-card-id="card-lawyer-profession-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-lawyer-profession-pt-en</code><div class="code-small">aceção: lawyer-profession</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">A ___ apresentou o processo no tribunal.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">lawyer</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-lawyer-profession-1</code><div class="example-text">The lawyer explained the contract.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-library-building-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-library-building-en-pt</code><div class="code-small">aceção: library-building</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">I studied at the ___ until six.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">biblioteca</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-library-building-1</code><div class="example-text">I studied at the library until six.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-library-building-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-library-building-pt-en</code><div class="code-small">aceção: library-building</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Estudei na ___ municipal até às seis.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">library</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-library-building-1</code><div class="example-text">I studied at the library until six.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-actually-really-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-actually-really-en-pt</code><div class="code-small">aceção: actually-really</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">I thought the shop was open. ___, it had closed at noon.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">na verdade</span> <span class="answer-chip">realmente</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-actually-really-1</code><div class="example-text">Actually, the shop closed at noon.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">2 avisos</span></td>
+</tr>
+<tr data-card-id="card-actually-really-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-actually-really-pt-en</code><div class="code-small">aceção: actually-really</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Pensei que a loja estava aberta. ___, tinha fechado ao meio-dia.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">actually</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-actually-really-1</code><div class="example-text">Actually, the shop closed at noon.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-sensitive-responsive-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-sensitive-responsive-en-pt</code><div class="code-small">aceção: sensitive-responsive</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">He is ___ to loud noises.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">sensível</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-sensitive-responsive-1</code><div class="example-text">He is sensitive to loud noises.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-sensitive-responsive-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-sensitive-responsive-pt-en</code><div class="code-small">aceção: sensitive-responsive</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Ele é ___ a ruídos altos.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">sensitive</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-sensitive-responsive-1</code><div class="example-text">He is sensitive to loud noises.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-recipe-instructions-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-recipe-instructions-en-pt</code><div class="code-small">aceção: recipe-instructions</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">My grandmother gave me her cake ___.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">receita</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-recipe-instructions-1</code><div class="example-text">My grandmother gave me her cake recipe.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-recipe-instructions-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-recipe-instructions-pt-en</code><div class="code-small">aceção: recipe-instructions</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">A minha avó deu-me a ___ do bolo dela.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">recipe</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-recipe-instructions-1</code><div class="example-text">My grandmother gave me her cake recipe.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-receipt-proof-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-receipt-proof-en-pt</code><div class="code-small">aceção: receipt-proof</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Keep the ___ in case you return the shoes.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">recibo</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-receipt-proof-1</code><div class="example-text">Keep the receipt in case you return the shoes.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-receipt-proof-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-receipt-proof-pt-en</code><div class="code-small">aceção: receipt-proof</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Guarde o ___ para o caso de devolver os sapatos.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">receipt</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-receipt-proof-1</code><div class="example-text">Keep the receipt in case you return the shoes.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-journey-trip-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-journey-trip-en-pt</code><div class="code-small">aceção: journey-trip</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The ___ to Porto took three hours.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">viagem</span> <span class="answer-chip">jornada</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-journey-trip-1</code><div class="example-text">The journey to Porto took three hours.</div></td>
+  <td data-label="Estado"><span class="badge badge-bloqueio">1 bloqueio</span> <span class="badge badge-aviso">2 avisos</span></td>
+</tr>
+<tr data-card-id="card-journey-trip-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-journey-trip-pt-en</code><div class="code-small">aceção: journey-trip</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">A ___ até ao Porto demorou três horas.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">journey</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-journey-trip-1</code><div class="example-text">The journey to Porto took three hours.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-meeting-session-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-meeting-session-en-pt</code><div class="code-small">aceção: meeting-session</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">The team ___ begins at ten.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">reunião</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-meeting-session-1</code><div class="example-text">The team meeting begins at ten.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-meeting-session-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-meeting-session-pt-en</code><div class="code-small">aceção: meeting-session</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">A ___ da equipa começa às dez.</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">meeting</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-meeting-session-1</code><div class="example-text">The team meeting begins at ten.</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-lend-money-en-pt">
+  <td data-label="Cartão"><code class="card-id">card-lend-money-en-pt</code><div class="code-small">aceção: lend-money</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-en-pt">EN → PT</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Can you ___ me your pencil?</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">emprestar</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-lend-money-1</code><div class="example-text">Can you lend me your pencil?</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr>
+<tr data-card-id="card-lend-money-pt-en">
+  <td data-label="Cartão"><code class="card-id">card-lend-money-pt-en</code><div class="code-small">aceção: lend-money</div></td>
+  <td data-label="Direção"><span class="badge badge-dir badge-dir-pt-en">PT → EN</span></td>
+  <td data-label="Pergunta"><div class="prompt-text">Podes ___ dinheiro ao teu irmão?</div></td>
+  <td data-label="Respostas aceites"><div class="answers"><span class="answer-chip">lend</span></div></td>
+  <td data-label="1.º exemplo"><code>ex-lend-money-1</code><div class="example-text">Can you lend me your pencil?</div></td>
+  <td data-label="Estado"><span class="badge badge-aviso">1 aviso</span></td>
+</tr></tbody>
+</table></div>
+</section>
+
+  <section class="panel" id="formato">
+    <h2>Formato e limites</h2>
+    <p>O lote é um ficheiro JSON com <code>format: "fluentia-world.content"</code>, <code>formatVersion: 1</code>, <code>locale: "pt-PT"</code>, listas <code>words</code> (palavras com aceções de ID estável e tradução PT-PT), <code>examples</code> (exemplos bilingues ligados por <code>senseId</code>) e <code>questions</code> (um cartão por aceção e direção, com enunciado, opções, respostas aceites, referências <code>exampleIds</code> e explicação).</p>
+    <p><strong>O que a ferramenta verifica:</strong> IDs duplicados ou inválidos, perguntas sem aceção, respostas aceites em duas opções ou fora das opções, opções equivalentes, exemplos em falta ou ligados por referência a outra aceção, tradução canónica não aceite, IDs já distribuídos removidos ou reatribuídos e alterações entre lotes.</p>
+    <p><strong>O que a ferramenta não verifica:</strong> se uma tradução é natural, se uma variante é realmente PT-PT, se um exemplo faz sentido semântico para o sentido, se um distrator é pedagogicamente adequado ou se a explicação está correta. Os avisos de variantes e de formas marcadas são heurísticas para apoiar a revisão humana.</p>
+    <p><strong>Comparação:</strong> os lotes originais não são corrigidos nem reescritos. A comparação associa cartões pelo <code>id</code>; IDs retirados e prováveis renomeações são assinalados como risco para o progresso, e alterações às respostas aceites são destacadas.</p>
+    <div class="foot">
+      <span>Relatório autocontido, offline, sem dependências externas.</span>
+      <span>FLUENTIA WORLD · validador de conteúdos · dados fictícios de demonstração</span>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var gravidade = document.getElementById('filtro-gravidade');
+  var direcao = document.getElementById('filtro-direcao');
+  var origem = document.getElementById('filtro-origem');
+  var texto = document.getElementById('filtro-texto');
+  var contagem = document.getElementById('filtro-contagem');
+  var limpar = document.getElementById('filtro-limpar');
+  var vazio = document.getElementById('sem-resultados');
+  var linhas = Array.prototype.slice.call(document.querySelectorAll('#tabela-achados tr.finding-row'));
+  if (!gravidade || !direcao || !origem || !texto || !contagem) return;
+  function aplicar() {
+    var sev = gravidade.value;
+    var dir = direcao.value;
+    var src = origem.value;
+    var termo = texto.value.trim().toLowerCase();
+    var visiveis = 0;
+    for (var i = 0; i < linhas.length; i += 1) {
+      var linha = linhas[i];
+      var ok = (sev === 'all' || linha.getAttribute('data-severity') === sev)
+        && (dir === 'all' || linha.getAttribute('data-direction') === dir)
+        && (src === 'all' || linha.getAttribute('data-source') === src)
+        && (termo === '' || (linha.getAttribute('data-search') || '').indexOf(termo) !== -1);
+      linha.hidden = !ok;
+      if (ok) visiveis += 1;
+    }
+    if (vazio) vazio.hidden = visiveis !== 0 || linhas.length === 0;
+    contagem.innerHTML = 'A mostrar <strong>' + visiveis + '</strong> de ' + linhas.length + ' achados.';
+  }
+  [gravidade, direcao, origem].forEach(function (el) { el.addEventListener('change', aplicar); });
+  texto.addEventListener('input', aplicar);
+  if (limpar) limpar.addEventListener('click', function () {
+    gravidade.value = 'all';
+    direcao.value = 'all';
+    origem.value = 'all';
+    texto.value = '';
+    aplicar();
+    gravidade.focus();
+  });
+  aplicar();
+})();
+</script>
+</body>
+</html>

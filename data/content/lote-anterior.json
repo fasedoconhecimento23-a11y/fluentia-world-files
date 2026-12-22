@@ -1,0 +1,1699 @@
+{
+  "format": "fluentia-world.content",
+  "formatVersion": 1,
+  "batchId": "demo-60-anterior",
+  "title": "Lote de demonstração — versão anterior (60 cartões)",
+  "locale": "pt-PT",
+  "description": "Dados fictícios para demonstrar o validador: 30 aceções (24 palavras, incluindo palavras com vários sentidos) × 2 direções = 60 cartões, com casos bons e erros intencionais.",
+  "words": [
+    {
+      "id": "w-interest",
+      "en": "interest",
+      "senses": [
+        {
+          "id": "interest-finance",
+          "pt": "juros",
+          "definition": {
+            "en": "money paid for borrowing money or earned on savings",
+            "pt": "rendimento do capital ou preço pago por um empréstimo"
+          }
+        },
+        {
+          "id": "interest-curiosity",
+          "pt": "interesse",
+          "definition": {
+            "en": "curiosity or attention that someone or something receives",
+            "pt": "curiosidade ou atenção por alguém ou por algo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-bank",
+      "en": "bank",
+      "senses": [
+        {
+          "id": "bank-institution",
+          "pt": "banco",
+          "definition": {
+            "en": "institution that keeps and lends money",
+            "pt": "instituição que guarda e empresta dinheiro"
+          }
+        },
+        {
+          "id": "bank-river",
+          "pt": "margem",
+          "definition": {
+            "en": "the land along the side of a river",
+            "pt": "terra junto à beira de um rio"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-spring",
+      "en": "spring",
+      "senses": [
+        {
+          "id": "spring-season",
+          "pt": "primavera",
+          "definition": {
+            "en": "the season between winter and summer",
+            "pt": "estação do ano entre o inverno e o verão"
+          }
+        },
+        {
+          "id": "spring-coil",
+          "pt": "mola",
+          "definition": {
+            "en": "a piece of metal that bends and returns to its shape",
+            "pt": "peça de metal que se comprime e volta à forma"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-match",
+      "en": "match",
+      "senses": [
+        {
+          "id": "match-game",
+          "pt": "partida",
+          "definition": {
+            "en": "a game or contest between two sides",
+            "pt": "jogo ou confronto entre dois lados"
+          }
+        },
+        {
+          "id": "match-fire",
+          "pt": "fósforo",
+          "definition": {
+            "en": "a small stick that is struck to make a flame",
+            "pt": "pequeno pau que se acende para fazer lume"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-light",
+      "en": "light",
+      "senses": [
+        {
+          "id": "light-illumination",
+          "pt": "luz",
+          "definition": {
+            "en": "brightness that lets you see things",
+            "pt": "claridade que permite ver os objetos"
+          }
+        },
+        {
+          "id": "light-weight",
+          "pt": "leve",
+          "definition": {
+            "en": "not heavy; easy to carry",
+            "pt": "que tem pouco peso e é fácil de transportar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-bark",
+      "en": "bark",
+      "senses": [
+        {
+          "id": "bark-tree",
+          "pt": "casca",
+          "definition": {
+            "en": "the outer covering of a tree trunk",
+            "pt": "camada exterior do tronco de uma árvore"
+          }
+        },
+        {
+          "id": "bark-dog",
+          "pt": "ladrar",
+          "definition": {
+            "en": "to make the short loud sound of a dog",
+            "pt": "emitir o som curto e forte de um cão"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-queue",
+      "en": "queue",
+      "senses": [
+        {
+          "id": "queue-line",
+          "pt": "fila",
+          "definition": {
+            "en": "a line of people waiting for their turn",
+            "pt": "linha de pessoas à espera da sua vez"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-lift",
+      "en": "elevator",
+      "senses": [
+        {
+          "id": "lift-device",
+          "pt": "elevador",
+          "definition": {
+            "en": "a machine that carries people between floors",
+            "pt": "máquina que transporta pessoas entre andares"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-ice-cream",
+      "en": "ice cream",
+      "senses": [
+        {
+          "id": "icecream-dessert",
+          "pt": "gelado",
+          "definition": {
+            "en": "a sweet frozen food made with cream or fruit",
+            "pt": "doce gelado feito com natas ou fruta"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-toilet",
+      "en": "toilet",
+      "senses": [
+        {
+          "id": "toilet-room",
+          "pt": "casa de banho",
+          "definition": {
+            "en": "a room with a toilet and a washbasin",
+            "pt": "divisão com sanita e lavatório"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-breakfast",
+      "en": "breakfast",
+      "senses": [
+        {
+          "id": "breakfast-meal",
+          "pt": "pequeno-almoço",
+          "definition": {
+            "en": "the first meal of the day",
+            "pt": "primeira refeição do dia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-ticket",
+      "en": "ticket",
+      "senses": [
+        {
+          "id": "ticket-pass",
+          "pt": "bilhete",
+          "definition": {
+            "en": "a piece of paper that lets you travel or enter a place",
+            "pt": "documento que permite viajar ou entrar num lugar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-clock",
+      "en": "clock",
+      "senses": [
+        {
+          "id": "clock-device",
+          "pt": "relógio",
+          "definition": {
+            "en": "an instrument that shows the time",
+            "pt": "instrumento que indica as horas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-peach",
+      "en": "peach",
+      "senses": [
+        {
+          "id": "peach-fruit",
+          "pt": "pêssego",
+          "definition": {
+            "en": "a round fruit with soft skin and a large stone",
+            "pt": "fruto redondo de pele macia e caroço grande"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-coffee",
+      "en": "coffee",
+      "senses": [
+        {
+          "id": "coffee-drink",
+          "pt": "café",
+          "definition": {
+            "en": "a hot drink made from roasted beans",
+            "pt": "bebida quente feita com grãos torrados"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-lawyer",
+      "en": "lawyer",
+      "senses": [
+        {
+          "id": "lawyer-profession",
+          "pt": "advogado",
+          "definition": {
+            "en": "a person qualified to advise on law and represent clients",
+            "pt": "pessoa habilitada para aconselhar em direito e representar clientes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-library",
+      "en": "library",
+      "senses": [
+        {
+          "id": "library-building",
+          "pt": "biblioteca",
+          "definition": {
+            "en": "a place where books are kept for reading or borrowing",
+            "pt": "local onde se guardam livros para leitura ou empréstimo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-actually",
+      "en": "actually",
+      "senses": [
+        {
+          "id": "actually-really",
+          "pt": "na verdade",
+          "definition": {
+            "en": "used to say what is really true, often correcting an idea",
+            "pt": "usado para dizer o que é realmente verdade, muitas vezes corrigindo uma ideia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-sensitive",
+      "en": "sensitive",
+      "senses": [
+        {
+          "id": "sensitive-responsive",
+          "pt": "sensível",
+          "definition": {
+            "en": "quick to notice or react to something",
+            "pt": "que nota ou reage facilmente a algo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-recipe",
+      "en": "recipe",
+      "senses": [
+        {
+          "id": "recipe-instructions",
+          "pt": "receita",
+          "definition": {
+            "en": "a set of instructions for cooking a dish",
+            "pt": "conjunto de instruções para preparar um prato"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-receipt",
+      "en": "receipt",
+      "senses": [
+        {
+          "id": "receipt-proof",
+          "pt": "recibo",
+          "definition": {
+            "en": "a document that proves that something was paid for",
+            "pt": "documento que prova que algo foi pago"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-journey",
+      "en": "journey",
+      "senses": [
+        {
+          "id": "journey-trip",
+          "pt": "viagem",
+          "definition": {
+            "en": "an act of travelling from one place to another",
+            "pt": "ato de viajar de um lugar para outro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-meeting",
+      "en": "meeting",
+      "senses": [
+        {
+          "id": "meeting-session",
+          "pt": "reunião",
+          "definition": {
+            "en": "an organized gathering of people to discuss something",
+            "pt": "encontro organizado de pessoas para discutir algo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-lend",
+      "en": "lend",
+      "senses": [
+        {
+          "id": "lend-money",
+          "pt": "emprestar",
+          "definition": {
+            "en": "to give something to someone for a short time and get it back",
+            "pt": "dar algo a alguém por pouco tempo para o receber de volta"
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex-interest-finance-1",
+      "senseId": "interest-finance",
+      "en": "The bank charges interest on the loan.",
+      "pt": "O banco cobra juros sobre o empréstimo."
+    },
+    {
+      "id": "ex-interest-curiosity-1",
+      "senseId": "interest-curiosity",
+      "en": "She showed no interest in the film.",
+      "pt": "Ela não mostrou interesse pelo filme."
+    },
+    {
+      "id": "ex-bank-institution-1",
+      "senseId": "bank-institution",
+      "en": "I keep my savings at that bank.",
+      "pt": "Guardo as poupanças naquele banco."
+    },
+    {
+      "id": "ex-bank-river-1",
+      "senseId": "bank-river",
+      "en": "We sat on the bank of the river.",
+      "pt": "Sentámo-nos na margem do rio."
+    },
+    {
+      "id": "ex-spring-season-1",
+      "senseId": "spring-season",
+      "en": "The flowers open in spring.",
+      "pt": "As flores abrem na primavera."
+    },
+    {
+      "id": "ex-spring-coil-1",
+      "senseId": "spring-coil",
+      "en": "The spring inside the pen is broken.",
+      "pt": "A mola dentro da caneta está partida."
+    },
+    {
+      "id": "ex-match-game-1",
+      "senseId": "match-game",
+      "en": "The football match starts at five.",
+      "pt": "A partida de futebol começa às cinco."
+    },
+    {
+      "id": "ex-match-fire-1",
+      "senseId": "match-fire",
+      "en": "He lit a match to see the path.",
+      "pt": "Acendeu um fósforo para ver o caminho."
+    },
+    {
+      "id": "ex-light-illumination-1",
+      "senseId": "light-illumination",
+      "en": "Turn on the light, please.",
+      "pt": "Acenda a luz, por favor."
+    },
+    {
+      "id": "ex-light-weight-1",
+      "senseId": "light-weight",
+      "en": "This box is light enough to carry.",
+      "pt": "Esta caixa é leve o suficiente para transportar."
+    },
+    {
+      "id": "ex-bark-tree-1",
+      "senseId": "bark-tree",
+      "en": "The bark of the oak is rough.",
+      "pt": "A casca do carvalho é rugosa."
+    },
+    {
+      "id": "ex-bark-dog-1",
+      "senseId": "bark-dog",
+      "en": "The dog barks at the postman.",
+      "pt": "O cão ladra ao carteiro."
+    },
+    {
+      "id": "ex-queue-line-1",
+      "senseId": "queue-line",
+      "en": "The queue at the bakery is long.",
+      "pt": "A fila na padaria é longa."
+    },
+    {
+      "id": "ex-lift-device-1",
+      "senseId": "lift-device",
+      "en": "Take the lift to the third floor.",
+      "pt": "Use o elevador até ao terceiro andar."
+    },
+    {
+      "id": "ex-icecream-dessert-1",
+      "senseId": "icecream-dessert",
+      "en": "Would you like a bowl of ice cream?",
+      "pt": "Quer uma taça de gelado?"
+    },
+    {
+      "id": "ex-toilet-room-1",
+      "senseId": "toilet-room",
+      "en": "Excuse me, where is the toilet?",
+      "pt": "Com licença, onde fica a casa de banho?"
+    },
+    {
+      "id": "ex-breakfast-meal-1",
+      "senseId": "breakfast-meal",
+      "en": "We had breakfast on the terrace.",
+      "pt": "Tomámos o pequeno-almoço no terraço."
+    },
+    {
+      "id": "ex-ticket-pass-1",
+      "senseId": "ticket-pass",
+      "en": "I bought a ticket for the concert.",
+      "pt": "Comprei um bilhete para o concerto."
+    },
+    {
+      "id": "ex-clock-device-1",
+      "senseId": "clock-device",
+      "en": "The clock in the hall is five minutes fast.",
+      "pt": "O relógio do corredor está cinco minutos adiantado."
+    },
+    {
+      "id": "ex-peach-fruit-1",
+      "senseId": "peach-fruit",
+      "en": "This peach is sweet and juicy.",
+      "pt": "Este pêssego é doce e suculento."
+    },
+    {
+      "id": "ex-coffee-drink-1",
+      "senseId": "coffee-drink",
+      "en": "She drinks coffee without sugar.",
+      "pt": "Ela bebe café sem açúcar."
+    },
+    {
+      "id": "ex-lawyer-profession-1",
+      "senseId": "lawyer-profession",
+      "en": "The lawyer explained the contract.",
+      "pt": "O advogado explicou o contrato."
+    },
+    {
+      "id": "ex-library-building-1",
+      "senseId": "library-building",
+      "en": "I studied at the library until six.",
+      "pt": "Estudei na biblioteca até às seis."
+    },
+    {
+      "id": "ex-actually-really-1",
+      "senseId": "actually-really",
+      "en": "Actually, the shop closed at noon.",
+      "pt": "Na verdade, a loja fechou ao meio-dia."
+    },
+    {
+      "id": "ex-sensitive-responsive-1",
+      "senseId": "sensitive-responsive",
+      "en": "He is sensitive to loud noises.",
+      "pt": "Ele é sensível a ruídos altos."
+    },
+    {
+      "id": "ex-recipe-instructions-1",
+      "senseId": "recipe-instructions",
+      "en": "My grandmother gave me her cake recipe.",
+      "pt": "A minha avó deu-me a receita do bolo dela."
+    },
+    {
+      "id": "ex-receipt-proof-1",
+      "senseId": "receipt-proof",
+      "en": "Keep the receipt in case you return the shoes.",
+      "pt": "Guarde o recibo para o caso de devolver os sapatos."
+    },
+    {
+      "id": "ex-journey-trip-1",
+      "senseId": "journey-trip",
+      "en": "The journey to Porto took three hours.",
+      "pt": "A viagem até ao Porto demorou três horas."
+    },
+    {
+      "id": "ex-meeting-session-1",
+      "senseId": "meeting-session",
+      "en": "The team meeting begins at ten.",
+      "pt": "A reunião da equipa começa às dez."
+    },
+    {
+      "id": "ex-lend-money-1",
+      "senseId": "lend-money",
+      "en": "Can you lend me your pencil?",
+      "pt": "Podes emprestar-me o teu lápis?"
+    },
+    {
+      "id": "ex-bank-river-1",
+      "senseId": "bank-river",
+      "en": "We sat on the bank of the river.",
+      "pt": "Sentámo-nos na margem do rio."
+    }
+  ],
+  "questions": [
+    {
+      "id": "card-interest-finance-en-pt",
+      "senseId": "interest-finance",
+      "direction": "en-pt",
+      "prompt": "The bank charges ___ on the loan.",
+      "options": [
+        "juros",
+        "juro",
+        "interesse",
+        "casca"
+      ],
+      "acceptedAnswers": [
+        "juros",
+        "juro"
+      ],
+      "exampleIds": [
+        "ex-interest-curiosity-1",
+        "ex-interest-finance-1"
+      ],
+      "explanation": "Em inglês, “interest” traduz-se por “juros” neste sentido: rendimento do capital ou preço pago por um empréstimo. Não confundir com «interesse» (curiosidade ou atenção)."
+    },
+    {
+      "id": "card-interest-finance-pt-en",
+      "senseId": "interest-finance",
+      "direction": "pt-en",
+      "prompt": "O banco cobra ___ sobre o empréstimo.",
+      "options": [
+        "interest",
+        "curiosity",
+        "hobby"
+      ],
+      "acceptedAnswers": [
+        "interest"
+      ],
+      "exampleIds": [
+        "ex-interest-finance-1"
+      ],
+      "explanation": "Em português, “juros” traduz-se por “interest” neste sentido: rendimento do capital ou preço pago por um empréstimo. Não confundir com «interesse» (curiosidade ou atenção)."
+    },
+    {
+      "id": "card-interest-curiosity-en-pt",
+      "senseId": "interest-curiosity",
+      "direction": "en-pt",
+      "prompt": "She showed no ___ in the film.",
+      "options": [
+        "interesse",
+        "juros",
+        "casca",
+        "margem"
+      ],
+      "acceptedAnswers": [
+        "interesse"
+      ],
+      "exampleIds": [
+        "ex-interest-curiosity-1"
+      ],
+      "explanation": "Em inglês, “interest” traduz-se por “interesse” neste sentido: curiosidade ou atenção por alguém ou por algo. Para o preço do dinheiro, a tradução é «juros»."
+    },
+    {
+      "id": "card-interest-curiosity-pt-en",
+      "senseId": "interest-curiosity",
+      "direction": "pt-en",
+      "prompt": "Ela não mostrou ___ pelo filme.",
+      "options": [
+        "interest",
+        "money",
+        "bark"
+      ],
+      "acceptedAnswers": [
+        "interest"
+      ],
+      "exampleIds": [
+        "ex-interest-curiosity-1"
+      ],
+      "explanation": "Em português, “interesse” traduz-se por “interest” neste sentido: curiosidade ou atenção por alguém ou por algo. Para o preço do dinheiro, a tradução é «juros»."
+    },
+    {
+      "id": "card-bank-institution-en-pt",
+      "senseId": "bank-institution",
+      "direction": "en-pt",
+      "prompt": "I keep my savings at that ___.",
+      "options": [
+        "banco",
+        "margem",
+        "cofre",
+        "bolsa"
+      ],
+      "acceptedAnswers": [
+        "banco"
+      ],
+      "exampleIds": [
+        "ex-bank-institution-1"
+      ],
+      "explanation": "Em inglês, “bank” traduz-se por “banco” neste sentido: instituição que guarda e empresta dinheiro. O outro sentido, «margem», é a terra junto ao rio."
+    },
+    {
+      "id": "card-bank-institution-pt-en",
+      "senseId": "bank-institution",
+      "direction": "pt-en",
+      "prompt": "Guardo as poupanças naquele ___.",
+      "options": [
+        "bank",
+        "bench",
+        "shore"
+      ],
+      "acceptedAnswers": [
+        "bank"
+      ],
+      "exampleIds": [
+        "ex-bank-institution-1"
+      ],
+      "explanation": "Em português, “banco” traduz-se por “bank” neste sentido: instituição que guarda e empresta dinheiro. O outro sentido, «margem», é a terra junto ao rio."
+    },
+    {
+      "id": "card-bank-river-en-pt",
+      "senseId": "bank-river",
+      "direction": "en-pt",
+      "prompt": "We sat on the ___ of the river.",
+      "options": [
+        "margem",
+        "banco",
+        "ponte",
+        "areia"
+      ],
+      "acceptedAnswers": [
+        "margem"
+      ],
+      "exampleIds": [
+        "ex-bank-river-1"
+      ],
+      "explanation": "Em inglês, “bank” traduz-se por “margem” neste sentido: terra junto à beira de um rio. Para a instituição financeira, a tradução é «banco»."
+    },
+    {
+      "id": "card-bank-river-pt-en",
+      "senseId": "bank-river",
+      "direction": "pt-en",
+      "prompt": "Sentámo-nos na ___ do rio.",
+      "options": [
+        "bank",
+        "bench",
+        "building"
+      ],
+      "acceptedAnswers": [
+        "bank"
+      ],
+      "exampleIds": [
+        "ex-bank-river-1"
+      ],
+      "explanation": "Em português, “margem” traduz-se por “bank” neste sentido: terra junto à beira de um rio. Para a instituição financeira, a tradução é «banco»."
+    },
+    {
+      "id": "card-spring-season-en-pt",
+      "senseId": "spring-season",
+      "direction": "en-pt",
+      "prompt": "The flowers open in ___.",
+      "options": [
+        "primavera",
+        "mola",
+        "verão",
+        "outono"
+      ],
+      "acceptedAnswers": [
+        "primavera"
+      ],
+      "exampleIds": [
+        "ex-spring-season-1"
+      ],
+      "explanation": "Em inglês, “spring” traduz-se por “primavera” neste sentido: estação do ano entre o inverno e o verão. O outro sentido, «mola», é a peça elástica."
+    },
+    {
+      "id": "card-spring-season-pt-en",
+      "senseId": "spring-season",
+      "direction": "pt-en",
+      "prompt": "As flores abrem na ___.",
+      "options": [
+        "spring",
+        "summer",
+        "coil"
+      ],
+      "acceptedAnswers": [
+        "spring"
+      ],
+      "exampleIds": [
+        "ex-spring-season-1"
+      ],
+      "explanation": "Em português, “primavera” traduz-se por “spring” neste sentido: estação do ano entre o inverno e o verão. O outro sentido, «mola», é a peça elástica."
+    },
+    {
+      "id": "card-spring-coil-en-pt",
+      "senseId": "spring-coil",
+      "direction": "en-pt",
+      "prompt": "The ___ inside the pen is broken.",
+      "options": [
+        "mola",
+        "primavera",
+        "roda",
+        "chave"
+      ],
+      "acceptedAnswers": [
+        "mola"
+      ],
+      "exampleIds": [
+        "ex-spring-coil-1"
+      ],
+      "explanation": "Em inglês, “spring” traduz-se por “mola” neste sentido: peça de metal que se comprime e volta à forma. Para a estação do ano, a tradução é «primavera»."
+    },
+    {
+      "id": "card-spring-coil-pt-en",
+      "senseId": "spring-coil",
+      "direction": "pt-en",
+      "prompt": "A ___ dentro da caneta está partida.",
+      "options": [
+        "spring",
+        "season",
+        "ring"
+      ],
+      "acceptedAnswers": [
+        "spring"
+      ],
+      "exampleIds": [
+        "ex-spring-coil-1"
+      ],
+      "explanation": "Em português, “mola” traduz-se por “spring” neste sentido: peça de metal que se comprime e volta à forma. Para a estação do ano, a tradução é «primavera»."
+    },
+    {
+      "id": "card-match-game-en-pt",
+      "senseId": "match-game",
+      "direction": "en-pt",
+      "prompt": "The football ___ starts at five.",
+      "options": [
+        "partida",
+        "fósforo",
+        "equipa",
+        "bola"
+      ],
+      "acceptedAnswers": [
+        "partida"
+      ],
+      "exampleIds": [
+        "ex-match-game-1"
+      ],
+      "explanation": "Em inglês, “match” traduz-se por “partida” neste sentido: jogo ou confronto entre dois lados. O outro sentido, «fósforo», é o pau que faz lume."
+    },
+    {
+      "id": "card-match-game-pt-en",
+      "senseId": "match-game",
+      "direction": "pt-en",
+      "prompt": "A ___ de futebol começa às cinco.",
+      "options": [
+        "match",
+        "fire",
+        "field"
+      ],
+      "acceptedAnswers": [
+        "match"
+      ],
+      "exampleIds": [
+        "ex-match-game-1"
+      ],
+      "explanation": "Em português, “partida” traduz-se por “match” neste sentido: jogo ou confronto entre dois lados. O outro sentido, «fósforo», é o pau que faz lume."
+    },
+    {
+      "id": "card-match-fire-en-pt",
+      "senseId": "match-fire",
+      "direction": "en-pt",
+      "prompt": "He lit a ___ to see the path.",
+      "options": [
+        "fósforo",
+        "fosforo",
+        "partida",
+        "fogueira"
+      ],
+      "acceptedAnswers": [
+        "fósforo"
+      ],
+      "exampleIds": [
+        "ex-match-fire-1"
+      ],
+      "explanation": "Em inglês, “match” traduz-se por “fósforo” neste sentido: pequeno pau que se acende para fazer lume. Para um jogo ou confronto, a tradução é «partida»."
+    },
+    {
+      "id": "card-match-fire-pt-en",
+      "senseId": "match-fire",
+      "direction": "pt-en",
+      "prompt": "Acendeu um ___ para ver o caminho.",
+      "options": [
+        "match",
+        "game",
+        "candle"
+      ],
+      "acceptedAnswers": [
+        "match"
+      ],
+      "exampleIds": [
+        "ex-match-fire-1"
+      ],
+      "explanation": "Em português, “fósforo” traduz-se por “match” neste sentido: pequeno pau que se acende para fazer lume. Para um jogo ou confronto, a tradução é «partida»."
+    },
+    {
+      "id": "card-light-illumination-en-pt",
+      "senseId": "light-illumination",
+      "direction": "en-pt",
+      "prompt": "Turn on the ___, please.",
+      "options": [
+        "luz",
+        "leve",
+        "lâmpada",
+        "sombra"
+      ],
+      "acceptedAnswers": [
+        "luz"
+      ],
+      "exampleIds": [
+        "ex-light-illumination-1"
+      ],
+      "explanation": "Em inglês, “light” traduz-se por “luz” neste sentido: claridade que permite ver os objetos. O outro sentido, «leve», significa que tem pouco peso."
+    },
+    {
+      "id": "card-light-illumination-pt-en",
+      "senseId": "light-illumination",
+      "direction": "pt-en",
+      "prompt": "Acenda a ___, por favor.",
+      "options": [
+        "light",
+        "heavy",
+        "lamp"
+      ],
+      "acceptedAnswers": [
+        "light"
+      ],
+      "exampleIds": [
+        "ex-light-illumination-1"
+      ],
+      "explanation": "Em português, “luz” traduz-se por “light” neste sentido: claridade que permite ver os objetos. O outro sentido, «leve», significa que tem pouco peso."
+    },
+    {
+      "id": "card-light-weight-en-pt",
+      "senseId": "light-weight",
+      "direction": "en-pt",
+      "prompt": "This box is ___ enough to carry.",
+      "options": [
+        "leve",
+        "luz",
+        "pesado",
+        "frágil"
+      ],
+      "acceptedAnswers": [
+        "leve"
+      ],
+      "exampleIds": [
+        "ex-light-weight-1"
+      ],
+      "explanation": "Em inglês, “light” traduz-se por “leve” neste sentido: que tem pouco peso e é fácil de transportar. Para a claridade, a tradução é «luz»."
+    },
+    {
+      "id": "card-light-weight-pt-en",
+      "senseId": "light-weight",
+      "direction": "pt-en",
+      "prompt": "Esta caixa é ___ o suficiente para transportar.",
+      "options": [
+        "light",
+        "bright",
+        "loose"
+      ],
+      "acceptedAnswers": [
+        "light"
+      ],
+      "exampleIds": [
+        "ex-light-weight-1"
+      ],
+      "explanation": "Em português, “leve” traduz-se por “light” neste sentido: que tem pouco peso e é fácil de transportar. Para a claridade, a tradução é «luz»."
+    },
+    {
+      "id": "card-bark-tree-en-pt",
+      "senseId": "bark-tree",
+      "direction": "en-pt",
+      "prompt": "The ___ of the oak is rough.",
+      "options": [
+        "casca",
+        "ladrar",
+        "folha",
+        "raiz"
+      ],
+      "acceptedAnswers": [
+        "casca"
+      ],
+      "exampleIds": [
+        "ex-bark-tree-1"
+      ],
+      "explanation": "Em inglês, “bark” traduz-se por “casca” neste sentido: camada exterior do tronco de uma árvore. O outro sentido, «ladrar», é o som do cão."
+    },
+    {
+      "id": "card-bark-tree-pt-en",
+      "senseId": "bark-tree",
+      "direction": "pt-en",
+      "prompt": "A ___ do carvalho é rugosa.",
+      "options": [
+        "bark",
+        "leaf",
+        "root"
+      ],
+      "acceptedAnswers": [
+        "bark"
+      ],
+      "exampleIds": [
+        "ex-bark-tree-1"
+      ],
+      "explanation": "Em português, “casca” traduz-se por “bark” neste sentido: camada exterior do tronco de uma árvore. O outro sentido, «ladrar», é o som do cão."
+    },
+    {
+      "id": "card-bark-dog-en-pt",
+      "senseId": "bark-dog",
+      "direction": "en-pt",
+      "prompt": "The dog will ___ at strangers.",
+      "options": [
+        "ladrar",
+        "casca",
+        "correr",
+        "morder"
+      ],
+      "acceptedAnswers": [
+        "ladrar"
+      ],
+      "exampleIds": [
+        "ex-bark-dog-1"
+      ],
+      "explanation": "Em inglês, “bark” traduz-se por “ladrar” neste sentido: emitir o som curto e forte de um cão. Para a camada da árvore, a tradução é «casca»."
+    },
+    {
+      "id": "card-bark-dog-pt-en",
+      "senseId": "bark-dog",
+      "direction": "pt-en",
+      "prompt": "O cão vai ___ aos estranhos.",
+      "options": [
+        "bark",
+        "bite",
+        "run"
+      ],
+      "acceptedAnswers": [
+        "bark"
+      ],
+      "exampleIds": [
+        "ex-bark-dog-1"
+      ],
+      "explanation": "Em português, “ladrar” traduz-se por “bark” neste sentido: emitir o som curto e forte de um cão. Para a camada da árvore, a tradução é «casca»."
+    },
+    {
+      "id": "card-queue-line-en-pt",
+      "senseId": "queue-line",
+      "direction": "en-pt",
+      "prompt": "The ___ at the bakery is long.",
+      "options": [
+        "fila",
+        "bicha",
+        "linha",
+        "casa"
+      ],
+      "acceptedAnswers": [
+        "fila",
+        "bicha"
+      ],
+      "exampleIds": [
+        "ex-queue-line-1"
+      ],
+      "explanation": "Em inglês, “queue” traduz-se por “fila” neste sentido: linha de pessoas à espera da sua vez. Em PT-PT, «bicha» também é uma forma corrente para este sentido."
+    },
+    {
+      "id": "card-queue-line-pt-en",
+      "senseId": "queue-line",
+      "direction": "pt-en",
+      "prompt": "A ___ na padaria é longa.",
+      "options": [
+        "queue",
+        "tail",
+        "row"
+      ],
+      "acceptedAnswers": [
+        "queue"
+      ],
+      "exampleIds": [
+        "ex-queue-line-1"
+      ],
+      "explanation": "Em português, “fila” traduz-se por “queue” neste sentido: linha de pessoas à espera da sua vez. Em PT-PT, «bicha» também é uma forma corrente para este sentido."
+    },
+    {
+      "id": "card-lift-device-en-pt",
+      "senseId": "lift-device",
+      "direction": "en-pt",
+      "prompt": "Take the ___ to the third floor.",
+      "options": [
+        "elevador",
+        "ascensor",
+        "escada",
+        "degrau"
+      ],
+      "acceptedAnswers": [
+        "elevador",
+        "ascensor"
+      ],
+      "exampleIds": [
+        "ex-lift-device-1"
+      ],
+      "explanation": "Em inglês, “elevator” traduz-se por “elevador” neste sentido: máquina que transporta pessoas entre andares. «Ascensor» é outra forma PT-PT para este sentido."
+    },
+    {
+      "id": "card-lift-device-pt-en",
+      "senseId": "lift-device",
+      "direction": "pt-en",
+      "prompt": "Use o ___ até ao terceiro andar.",
+      "options": [
+        "elevator",
+        "stairs",
+        "step"
+      ],
+      "acceptedAnswers": [
+        "elevator"
+      ],
+      "exampleIds": [
+        "ex-lift-device-1"
+      ],
+      "explanation": "Em português, “elevador” traduz-se por “elevator” neste sentido: máquina que transporta pessoas entre andares. «Ascensor» é outra forma PT-PT para este sentido."
+    },
+    {
+      "id": "card-icecream-dessert-en-pt",
+      "senseId": "icecream-dessert",
+      "direction": "en-pt",
+      "prompt": "Would you like a bowl of ___?",
+      "options": [
+        "gelado",
+        "sorvete",
+        "bolo",
+        "bebida"
+      ],
+      "acceptedAnswers": [
+        "gelado",
+        "sorvete"
+      ],
+      "exampleIds": [
+        "ex-icecream-dessert-1"
+      ],
+      "explanation": "Em inglês, “ice cream” traduz-se por “gelado” neste sentido: doce gelado feito com natas ou fruta. «Sorvete» também é usado em PT-PT, sobretudo para gelados de fruta."
+    },
+    {
+      "id": "card-icecream-dessert-pt-en",
+      "senseId": "icecream-dessert",
+      "direction": "pt-en",
+      "prompt": "Quer uma taça de ___?",
+      "options": [
+        "ice cream",
+        "cake",
+        "drink"
+      ],
+      "acceptedAnswers": [
+        "ice cream"
+      ],
+      "exampleIds": [
+        "ex-icecream-dessert-1"
+      ],
+      "explanation": "Em português, “gelado” traduz-se por “ice cream” neste sentido: doce gelado feito com natas ou fruta. «Sorvete» também é usado em PT-PT, sobretudo para gelados de fruta."
+    },
+    {
+      "id": "card-toilet-room-en-pt",
+      "senseId": "toilet-room",
+      "direction": "en-pt",
+      "prompt": "Excuse me, where is the ___?",
+      "options": [
+        "casa de banho",
+        "banheiro",
+        "cozinha",
+        "sala"
+      ],
+      "acceptedAnswers": [
+        "casa de banho"
+      ],
+      "exampleIds": [
+        "ex-toilet-room-1"
+      ],
+      "explanation": "Em inglês, “toilet” traduz-se por “casa de banho” neste sentido: divisão com sanita e lavatório. «Banheiro» é a forma mais comum no português do Brasil."
+    },
+    {
+      "id": "card-toilet-room-pt-en",
+      "senseId": "toilet-room",
+      "direction": "pt-en",
+      "prompt": "Com licença, onde fica a ___?",
+      "options": [
+        "toilet",
+        "kitchen",
+        "bedroom"
+      ],
+      "acceptedAnswers": [
+        "toilet"
+      ],
+      "exampleIds": [
+        "ex-toilet-room-1"
+      ],
+      "explanation": "Em português, “casa de banho” traduz-se por “toilet” neste sentido: divisão com sanita e lavatório. «Banheiro» é a forma mais comum no português do Brasil."
+    },
+    {
+      "id": "card-breakfast-meal-en-pt",
+      "senseId": "breakfast-meal",
+      "direction": "en-pt",
+      "prompt": "We had ___ on the terrace.",
+      "options": [
+        "pequeno-almoço",
+        "almoço",
+        "jantar",
+        "lanche"
+      ],
+      "acceptedAnswers": [
+        "pequeno-almoço"
+      ],
+      "exampleIds": [
+        "ex-breakfast-meal-1"
+      ],
+      "explanation": "Em inglês, “breakfast” traduz-se por “pequeno-almoço” neste sentido: primeira refeição do dia."
+    },
+    {
+      "id": "card-breakfast-meal-pt-en",
+      "senseId": "breakfast-meal",
+      "direction": "pt-en",
+      "prompt": "Tomámos o ___ no terraço.",
+      "options": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "acceptedAnswers": [
+        "breakfast"
+      ],
+      "exampleIds": [
+        "ex-breakfast-meal-1"
+      ],
+      "explanation": "Em português, “pequeno-almoço” traduz-se por “breakfast” neste sentido: primeira refeição do dia."
+    },
+    {
+      "id": "card-ticket-old-en-pt",
+      "senseId": "ticket-pass",
+      "direction": "en-pt",
+      "prompt": "I bought a ___ for the concert.",
+      "options": [
+        "bilhete",
+        "multa",
+        "recibo",
+        "mapa"
+      ],
+      "acceptedAnswers": [
+        "bilhete"
+      ],
+      "exampleIds": [
+        "ex-ticket-pass-1"
+      ],
+      "explanation": "Em inglês, “ticket” traduz-se por “bilhete” neste sentido: documento que permite viajar ou entrar num lugar. Não confundir com «recibo», que prova um pagamento."
+    },
+    {
+      "id": "card-ticket-pass-pt-en",
+      "senseId": "ticket-pass",
+      "direction": "pt-en",
+      "prompt": "Comprei um ___ para o concerto.",
+      "options": [
+        "ticket",
+        "fine",
+        "receipt"
+      ],
+      "acceptedAnswers": [
+        "ticket"
+      ],
+      "exampleIds": [
+        "ex-ticket-pass-1"
+      ],
+      "explanation": "Em português, “bilhete” traduz-se por “ticket” neste sentido: documento que permite viajar ou entrar num lugar. Não confundir com «recibo», que prova um pagamento."
+    },
+    {
+      "id": "card-clock-device-en-pt",
+      "senseId": "clock-device",
+      "direction": "en-pt",
+      "prompt": "The ___ in the hall is five minutes fast.",
+      "options": [
+        "relógio",
+        "campainha",
+        "espelho",
+        "quadro"
+      ],
+      "acceptedAnswers": [
+        "relógio"
+      ],
+      "exampleIds": [
+        "ex-clock-device-1"
+      ],
+      "explanation": "Em inglês, “clock” traduz-se por “relógio” neste sentido: instrumento que indica as horas."
+    },
+    {
+      "id": "card-clock-device-pt-en",
+      "senseId": "clock-time",
+      "direction": "pt-en",
+      "prompt": "O ___ do corredor está cinco minutos adiantado.",
+      "options": [
+        "clock",
+        "bell",
+        "watch"
+      ],
+      "acceptedAnswers": [
+        "clock"
+      ],
+      "exampleIds": [
+        "ex-clock-device-1"
+      ],
+      "explanation": "Em português, “relógio” traduz-se por “clock” neste sentido: instrumento que indica as horas."
+    },
+    {
+      "id": "card-peach-fruit-en-pt",
+      "senseId": "peach-fruit",
+      "direction": "en-pt",
+      "prompt": "This ___ is sweet and juicy.",
+      "options": [
+        "pêssego",
+        "maçã",
+        "ameixa",
+        "pera"
+      ],
+      "acceptedAnswers": [
+        "pêssego"
+      ],
+      "exampleIds": [
+        "ex-peach-fruit-1"
+      ],
+      "explanation": "Em inglês, “peach” traduz-se por “pêssego” neste sentido: fruto redondo de pele macia e caroço grande."
+    },
+    {
+      "id": "card-peach-fruit-pt-en",
+      "senseId": "peach-fruit",
+      "direction": "pt-en",
+      "prompt": "Este ___ é doce e suculento.",
+      "options": [
+        "peach",
+        "apple",
+        "plum"
+      ],
+      "acceptedAnswers": [
+        "peach"
+      ],
+      "exampleIds": [],
+      "explanation": "Em português, “pêssego” traduz-se por “peach” neste sentido: fruto redondo de pele macia e caroço grande."
+    },
+    {
+      "id": "card-coffee-drink-en-pt",
+      "senseId": "coffee-drink",
+      "direction": "en-pt",
+      "prompt": "She drinks ___ without sugar.",
+      "options": [
+        "café",
+        "chá",
+        "leite",
+        "sumo"
+      ],
+      "acceptedAnswers": [
+        "café"
+      ],
+      "exampleIds": [
+        "ex-coffee-drink-1"
+      ],
+      "explanation": "Em inglês, “coffee” traduz-se por “café” neste sentido: bebida quente feita com grãos torrados."
+    },
+    {
+      "id": "card-coffee-drink-pt-en",
+      "senseId": "coffee-drink",
+      "direction": "pt-en",
+      "prompt": "Ela bebe ___ sem açúcar.",
+      "options": [
+        "coffee",
+        "tea",
+        "milk"
+      ],
+      "acceptedAnswers": [
+        "coffee"
+      ],
+      "exampleIds": [
+        "ex-coffee-drink-1"
+      ],
+      "explanation": "Em português, “café” traduz-se por “coffee” neste sentido: bebida quente feita com grãos torrados."
+    },
+    {
+      "id": "card-lawyer-profession-en-pt",
+      "senseId": "lawyer-profession",
+      "direction": "en-pt",
+      "prompt": "The ___ explained the contract.",
+      "options": [
+        "advogado",
+        "advogada",
+        "juiz",
+        "testemunha"
+      ],
+      "acceptedAnswers": [
+        "advogado",
+        "advogada"
+      ],
+      "exampleIds": [
+        "ex-lawyer-profession-1"
+      ],
+      "explanation": "Em inglês, “lawyer” traduz-se por “advogado” neste sentido: pessoa habilitada para aconselhar em direito e representar clientes. «Advogada» é a forma feminina e também é aceite."
+    },
+    {
+      "id": "card-lawyer-profession-pt-en",
+      "senseId": "lawyer-profession",
+      "direction": "pt-en",
+      "prompt": "A ___ apresentou o processo no tribunal.",
+      "options": [
+        "lawyer",
+        "judge",
+        "witness"
+      ],
+      "acceptedAnswers": [
+        "lawyer"
+      ],
+      "exampleIds": [
+        "ex-lawyer-profession-1"
+      ],
+      "explanation": "Em português, “advogado” traduz-se por “lawyer” neste sentido: pessoa habilitada para aconselhar em direito e representar clientes. «Advogada» é a forma feminina e também é aceite."
+    },
+    {
+      "id": "card-library-building-en-pt",
+      "senseId": "library-building",
+      "direction": "en-pt",
+      "prompt": "I studied at the ___ until six.",
+      "options": [
+        "biblioteca",
+        "livraria",
+        "papelaria",
+        "cantina"
+      ],
+      "acceptedAnswers": [
+        "biblioteca"
+      ],
+      "exampleIds": [
+        "ex-library-building-1"
+      ],
+      "explanation": "Em inglês, “library” traduz-se por “biblioteca” neste sentido: local onde se guardam livros para leitura ou empréstimo. Não confundir com «livraria», que vende livros."
+    },
+    {
+      "id": "card-library-building-pt-en",
+      "senseId": "library-building",
+      "direction": "pt-en",
+      "prompt": "Estudei na ___ municipal até às seis.",
+      "options": [
+        "library",
+        "bookshop",
+        "office"
+      ],
+      "acceptedAnswers": [
+        "library"
+      ],
+      "exampleIds": [
+        "ex-library-building-1"
+      ],
+      "explanation": "Em português, “biblioteca” traduz-se por “library” neste sentido: local onde se guardam livros para leitura ou empréstimo. Não confundir com «livraria», que vende livros."
+    },
+    {
+      "id": "card-actually-really-en-pt",
+      "senseId": "actually-really",
+      "direction": "en-pt",
+      "prompt": "I thought the shop was open. ___, it had closed at noon.",
+      "options": [
+        "na verdade",
+        "realmente",
+        "atualmente",
+        "finalmente"
+      ],
+      "acceptedAnswers": [
+        "na verdade",
+        "realmente"
+      ],
+      "exampleIds": [
+        "ex-actually-really-1"
+      ],
+      "explanation": "Em inglês, “actually” traduz-se por “na verdade” neste sentido: usado para dizer o que é realmente verdade, muitas vezes corrigindo uma ideia. «Realmente» também é aceite neste sentido; não confundir com «atualmente» (currently)."
+    },
+    {
+      "id": "card-actually-really-pt-en",
+      "senseId": "actually-really",
+      "direction": "pt-en",
+      "prompt": "Pensei que a loja estava aberta. ___, tinha fechado ao meio-dia.",
+      "options": [
+        "Actually",
+        "Currently",
+        "Eventually"
+      ],
+      "acceptedAnswers": [
+        "actually"
+      ],
+      "exampleIds": [
+        "ex-actually-really-1"
+      ],
+      "explanation": "Em português, “na verdade” traduz-se por “actually” neste sentido: usado para dizer o que é realmente verdade, muitas vezes corrigindo uma ideia. «Realmente» também é aceite neste sentido; não confundir com «atualmente» (currently)."
+    },
+    {
+      "id": "card-sensitive-responsive-en-pt",
+      "senseId": "sensitive-responsive",
+      "direction": "en-pt",
+      "prompt": "He is ___ to loud noises.",
+      "options": [
+        "sensível",
+        "sensato",
+        "sentimental",
+        "insensível"
+      ],
+      "acceptedAnswers": [
+        "sensível"
+      ],
+      "exampleIds": [
+        "ex-sensitive-responsive-1"
+      ],
+      "explanation": "Em inglês, “sensitive” traduz-se por “sensível” neste sentido: que nota ou reage facilmente a algo. Não confundir com «sensato» (sensible)."
+    },
+    {
+      "id": "card-sensitive-responsive-pt-en",
+      "senseId": "sensitive-responsive",
+      "direction": "pt-en",
+      "prompt": "Ele é ___ a ruídos altos.",
+      "options": [
+        "sensitive",
+        "sensible",
+        "sensory"
+      ],
+      "acceptedAnswers": [
+        "sensitive"
+      ],
+      "exampleIds": [
+        "ex-sensitive-responsive-1"
+      ],
+      "explanation": "Em português, “sensível” traduz-se por “sensitive” neste sentido: que nota ou reage facilmente a algo. Não confundir com «sensato» (sensible)."
+    },
+    {
+      "id": "card-recipe-instructions-en-pt",
+      "senseId": "recipe-instructions",
+      "direction": "en-pt",
+      "prompt": "My grandmother gave me her cake ___.",
+      "options": [
+        "receita",
+        "prescrição",
+        "recibo",
+        "embalagem"
+      ],
+      "acceptedAnswers": [
+        "receita"
+      ],
+      "exampleIds": [
+        "ex-recipe-instructions-1"
+      ],
+      "explanation": "Em inglês, “recipe” traduz-se por “receita” neste sentido: conjunto de instruções para preparar um prato. Não confundir com «receita médica» (prescription)."
+    },
+    {
+      "id": "card-recipe-instructions-pt-en",
+      "senseId": "recipe-instructions",
+      "direction": "pt-en",
+      "prompt": "A minha avó deu-me a ___ do bolo dela.",
+      "options": [
+        "recipe",
+        "prescription",
+        "receipt"
+      ],
+      "acceptedAnswers": [
+        "recipe"
+      ],
+      "exampleIds": [
+        "ex-recipe-instructions-1"
+      ],
+      "explanation": "Em português, “receita” traduz-se por “recipe” neste sentido: conjunto de instruções para preparar um prato. Não confundir com «receita médica» (prescription)."
+    },
+    {
+      "id": "card-receipt-proof-en-pt",
+      "senseId": "receipt-proof",
+      "direction": "en-pt",
+      "prompt": "Keep the ___ in case you return the shoes.",
+      "options": [
+        "recibo",
+        "receita",
+        "fatura",
+        "etiqueta"
+      ],
+      "acceptedAnswers": [
+        "recibo"
+      ],
+      "exampleIds": [
+        "ex-receipt-proof-1"
+      ],
+      "explanation": "Em inglês, “receipt” traduz-se por “recibo” neste sentido: documento que prova que algo foi pago. Não confundir com «receita» (recipe) nem com «fatura» (invoice)."
+    },
+    {
+      "id": "card-receipt-proof-pt-en",
+      "senseId": "receipt-proof",
+      "direction": "pt-en",
+      "prompt": "Guarde o ___ para o caso de devolver os sapatos.",
+      "options": [
+        "receipt",
+        "recipe",
+        "invoice"
+      ],
+      "acceptedAnswers": [
+        "receipt"
+      ],
+      "exampleIds": [
+        "ex-receipt-proof-1"
+      ],
+      "explanation": "Em português, “recibo” traduz-se por “receipt” neste sentido: documento que prova que algo foi pago. Não confundir com «receita» (recipe) nem com «fatura» (invoice)."
+    },
+    {
+      "id": "card-journey-trip-en-pt",
+      "senseId": "journey-trip",
+      "direction": "en-pt",
+      "prompt": "The ___ to Porto took three hours.",
+      "options": [
+        "viagem",
+        "dia",
+        "jornal"
+      ],
+      "acceptedAnswers": [
+        "viagem",
+        "jornada"
+      ],
+      "exampleIds": [
+        "ex-journey-trip-1"
+      ],
+      "explanation": "Em inglês, “journey” traduz-se por “viagem” neste sentido: ato de viajar de um lugar para outro. «Jornada» também pode traduzir «journey» nalguns contextos."
+    },
+    {
+      "id": "card-journey-trip-pt-en",
+      "senseId": "journey-trip",
+      "direction": "pt-en",
+      "prompt": "A ___ até ao Porto demorou três horas.",
+      "options": [
+        "journey",
+        "day",
+        "journal"
+      ],
+      "acceptedAnswers": [
+        "journey"
+      ],
+      "exampleIds": [
+        "ex-journey-trip-1"
+      ],
+      "explanation": "Em português, “viagem” traduz-se por “journey” neste sentido: ato de viajar de um lugar para outro. «Jornada» também pode traduzir «journey» nalguns contextos."
+    },
+    {
+      "id": "card-meeting-session-en-pt",
+      "senseId": "meeting-session",
+      "direction": "en-pt",
+      "prompt": "The team ___ begins at ten.",
+      "options": [
+        "reunião",
+        "encontro",
+        "manifestação",
+        "consulta"
+      ],
+      "acceptedAnswers": [
+        "reunião"
+      ],
+      "exampleIds": [
+        "ex-meeting-session-1"
+      ],
+      "explanation": "Em inglês, “meeting” traduz-se por “reunião” neste sentido: encontro organizado de pessoas para discutir algo."
+    },
+    {
+      "id": "card-meeting-session-pt-en",
+      "senseId": "meeting-session",
+      "direction": "pt-en",
+      "prompt": "A ___ da equipa começa às dez.",
+      "options": [
+        "meeting",
+        "match",
+        "gathering"
+      ],
+      "acceptedAnswers": [
+        "meeting"
+      ],
+      "exampleIds": [
+        "ex-meeting-session-1"
+      ],
+      "explanation": "Em português, “reunião” traduz-se por “meeting” neste sentido: encontro organizado de pessoas para discutir algo."
+    },
+    {
+      "id": "card-lend-money-en-pt",
+      "senseId": "lend-money",
+      "direction": "en-pt",
+      "prompt": "Can you ___ me your pencil?",
+      "options": [
+        "emprestar",
+        "pedir emprestado",
+        "gastar",
+        "devolver"
+      ],
+      "acceptedAnswers": [
+        "emprestar"
+      ],
+      "exampleIds": [
+        "ex-lend-money-1"
+      ],
+      "explanation": "Em inglês, “lend” traduz-se por “emprestar” neste sentido: dar algo a alguém por pouco tempo para o receber de volta. Não confundir com «pedir emprestado» (to borrow)."
+    },
+    {
+      "id": "card-lend-money-pt-en",
+      "senseId": "lend-money",
+      "direction": "pt-en",
+      "prompt": "Podes ___ dinheiro ao teu irmão?",
+      "options": [
+        "lend",
+        "borrow",
+        "spend"
+      ],
+      "acceptedAnswers": [
+        "lend"
+      ],
+      "exampleIds": [
+        "ex-lend-money-1"
+      ],
+      "explanation": "Em português, “emprestar” traduz-se por “lend” neste sentido: dar algo a alguém por pouco tempo para o receber de volta. Não confundir com «pedir emprestado» (to borrow)."
+    }
+  ]
+}

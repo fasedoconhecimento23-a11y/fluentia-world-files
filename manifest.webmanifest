@@ -1,9 +1,19 @@
 {
-  "name": "FLUENTIA WORLD",
+  "name": "Fluentia World — Revisão por aceção",
   "short_name": "Fluentia",
-  "start_url": "/",
+  "description": "Revisão espaçada por aceção, offline, para Android e teclado.",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#16213e",
-  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "background_color": "#f3efe6",
+  "theme_color": "#1e3a5f",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }

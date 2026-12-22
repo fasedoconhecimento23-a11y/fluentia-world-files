@@ -1,14 +1,30 @@
-<!DOCTYPE html>
-<html lang="pt">
+<!doctype html>
+<html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FLUENTIA WORLD — Revisão</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="web/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="description" content="Fluentia World — revisão espaçada por aceção, offline.">
+  <title>Fluentia World — Revisão por aceção</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./web/styles.css">
 </head>
 <body>
-  <div id="app"></div>
-  <script type="module" src="web/app.js"></script>
+  <div class="app">
+    <header class="app-header">
+      <p class="brand">FLUENTIA <span>WORLD</span></p>
+      <h1>Revisão espaçada por aceção</h1>
+    </header>
+    <div id="warning" class="warning" role="alert" hidden></div>
+    <main id="main" class="main" tabindex="-1">
+      <p class="loading">A carregar o baralho…</p>
+    </main>
+    <footer class="app-footer">
+      <p>Funciona offline. Os dados ficam neste dispositivo.</p>
+    </footer>
+  </div>
+  <noscript><p class="noscript">Esta aplicação precisa de JavaScript ativo.</p></noscript>
+  <script type="module" src="./web/app.js"></script>
 </body>
 </html>
