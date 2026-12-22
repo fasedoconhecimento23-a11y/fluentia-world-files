@@ -1,0 +1,73 @@
+name: Publicar pacotes completos
+
+on:
+  workflow_dispatch:
+    inputs:
+      pagina_espacada:
+        description: URL da pagina do temporario com o ZIP Fluentia_Revisao_Espacada
+        required: true
+        type: string
+      pagina_validador:
+        description: URL da pagina do temporario com o ZIP Fluentia_Validador_Conteudos
+        required: true
+        type: string
+      pagina_audio:
+        description: URL da pagina do temporario com o ZIP Fluentia_Revisao_Validador_Audio
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copiar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Obter os tres ZIP
+        env:
+          P1: ${{ inputs.pagina_espacada }}
+          P2: ${{ inputs.pagina_validador }}
+          P3: ${{ inputs.pagina_audio }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pacotes
+          baixar() {
+            pagina="$1"
+            destino="$2"
+            link=$(curl -fsSL --retry 5 --retry-delay 5 "$pagina" | grep -oE 'https://tmpfiles.org/dl/[^"'"'"' <>]+' | head -n 1)
+            test -n "$link"
+            curl -fsSL --retry 5 --retry-delay 5 -o "$destino" "$link"
+          }
+          baixar "$P1" /tmp/pacotes/Fluentia_Revisao_Espacada.zip
+          baixar "$P2" /tmp/pacotes/Fluentia_Validador_Conteudos.zip
+          baixar "$P3" /tmp/pacotes/Fluentia_Revisao_Validador_Audio.zip
+          echo "9172eae98131566d686dfcc27ba65f1628d8c1fdb7d7320aef14042b40af69d4  /tmp/pacotes/Fluentia_Revisao_Espacada.zip" | sha256sum -c -
+          echo "32105ed2828d828c4996f248509cb57413915cf1eacdd7f12fa2031bc68b6a8e  /tmp/pacotes/Fluentia_Validador_Conteudos.zip" | sha256sum -c -
+          echo "6eb2ababd30889949b04f906798a37e0f9c14a567d66fea1bcaf62b74ebb5bee  /tmp/pacotes/Fluentia_Revisao_Validador_Audio.zip" | sha256sum -c -
+      - name: Publicar todos os ficheiros completos no repositorio
+        run: |
+          set -euo pipefail
+          unzip -o -q /tmp/pacotes/Fluentia_Revisao_Espacada.zip -d .
+          unzip -o -q /tmp/pacotes/Fluentia_Validador_Conteudos.zip -d .
+          unzip -o -q /tmp/pacotes/Fluentia_Revisao_Validador_Audio.zip -d .
+          cp /tmp/pacotes/Fluentia_Revisao_Espacada.zip /tmp/pacotes/Fluentia_Validador_Conteudos.zip /tmp/pacotes/Fluentia_Revisao_Validador_Audio.zip .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para registar."
+          else
+            git commit -m "Adicionar ficheiros completos e os tres pacotes ZIP originais"
+            git push
+          fi
+      - name: Criar versao com os ZIP para descarregar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view pacotes-completos >/dev/null 2>&1 || gh release create pacotes-completos /tmp/pacotes/Fluentia_Revisao_Espacada.zip /tmp/pacotes/Fluentia_Validador_Conteudos.zip /tmp/pacotes/Fluentia_Revisao_Validador_Audio.zip --title "Pacotes completos Fluentia World" --notes "Tres pacotes ZIP completos: Fluentia_Revisao_Espacada.zip, Fluentia_Validador_Conteudos.zip e Fluentia_Revisao_Validador_Audio.zip."
+          gh release upload pacotes-completos /tmp/pacotes/Fluentia_Revisao_Espacada.zip /tmp/pacotes/Fluentia_Validador_Conteudos.zip /tmp/pacotes/Fluentia_Revisao_Validador_Audio.zip --clobber
