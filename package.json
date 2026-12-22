@@ -1,0 +1,19 @@
+{
+  "name": "fluentia-world-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FLUENTIA WORLD — áudio offline, validador de conteúdos antes da integração e motor autónomo de revisão espaçada por aceção, sem dependências.",
+  "scripts": {
+    "test": "node --test",
+    "start": "node tools/serve.js",
+    "audio:serve": "node tools/audio-serve.js",
+    "audio:sounds": "node tools/build-audio-sounds.js",
+    "content:validate": "node tools/content.js validate data/content/lote-demo.json --distributed data/content/lote-anterior.json",
+    "content:compare": "node tools/content.js compare data/content/lote-anterior.json data/content/lote-demo.json",
+    "content:report": "node tools/content.js report data/content/lote-demo.json --base data/content/lote-anterior.json --out docs/relatorio-conteudos.html"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
