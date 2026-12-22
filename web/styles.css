@@ -1,0 +1,14 @@
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; background: #1a1a2e; color: #eee; }
+#app { max-width: 600px; margin: 0 auto; }
+h1 { color: #e94560; }
+.question { background: #16213e; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+.question p:first-child { font-size: 1.5rem; font-weight: bold; }
+.hint { color: #aaa; font-style: italic; }
+input { width: 100%; padding: 0.75rem; font-size: 1rem; border: 1px solid #333; border-radius: 4px; background: #0f3460; color: #eee; }
+button { padding: 0.75rem 1.5rem; font-size: 1rem; background: #e94560; color: #fff; border: none; border-radius: 4px; cursor: pointer; margin: 0.5rem 0; }
+button:hover { background: #ff6b6b; }
+.feedback { padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+.feedback.correct { background: #1b4332; }
+.feedback.wrong { background: #641220; }
+.summary { background: #16213e; padding: 1rem; border-radius: 8px; }
+.warning { color: #ffcc00; font-size: 0.9rem; }
