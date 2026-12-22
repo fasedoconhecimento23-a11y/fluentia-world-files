@@ -6,31 +6,14 @@ export const AUDIO_ERROR_CODES = Object.freeze({
   PLAYBACK_FAILED: 'PLAYBACK_FAILED',
 });
 
-export function createAudioError(code, context = {}) {
-  const error = new Error(code);
-  error.code = code;
-  Object.assign(error, context);
-  return error;
-}
+export const AUDIO_ERROR_MESSAGES = Object.freeze({
+  [AUDIO_ERROR_CODES.RECORDING_NOT_IN_CATALOG]: 'Esta gravação não está registada no catálogo.',
+  [AUDIO_ERROR_CODES.AUDIO_FILE_MISSING]: 'O ficheiro de áudio não foi encontrado.',
+  [AUDIO_ERROR_CODES.AUDIO_UNREADABLE]: 'O ficheiro de áudio não pôde ser lido.',
+  [AUDIO_ERROR_CODES.PLAYBACK_BLOCKED]: 'A reprodução foi bloqueada pelo browser.',
+  [AUDIO_ERROR_CODES.PLAYBACK_FAILED]: 'Não foi possível reproduzir o áudio.',
+});
 
-function normalizeFailure(failure, context = {}) {
-  if (!failure) return createAudioError(AUDIO_ERROR_CODES.PLAYBACK_FAILED, context);
-  if (typeof failure === 'string') {
-    const code = AUDIO_ERROR_CODES[failure] ?? AUDIO_ERROR_CODES.PLAYBACK_FAILED;
-    return createAudioError(code, context);
-  }
-  if (failure.code && AUDIO_ERROR_CODES[failure.code]) {
-    return createAudioError(failure.code, { ...context, ...failure });
-  }
-  if (failure.name === 'NotAllowedError') {
-    return createAudioError(AUDIO_ERROR_CODES.PLAYBACK_BLOCKED, { ...context, detail: failure.message });
-  }
-  if (failure.name === 'AbortError') {
-    return { aborted: true };
-  }
-  return createAudioError(AUDIO_ERROR_CODES.PLAYBACK_FAILED, { ...context, detail: failure.message ?? failure.name ?? null });
-}
-
-export function normalizePlaybackFailure(failure, context = {}) {
-  return normalizeFailure(failure, context);
+export function audioError(code, detail = null) {
+  return { code, message: AUDIO_ERROR_MESSAGES[code] ?? 'Erro de áudio desconhecido.', detail };
 }
