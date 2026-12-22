@@ -1,0 +1,9 @@
+{
+  "name": "FLUENTIA WORLD",
+  "short_name": "Fluentia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#16213e",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
